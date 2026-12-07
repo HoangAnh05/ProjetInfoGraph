@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject
+CMAKE_SOURCE_DIR = /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build
+CMAKE_BINARY_DIR = /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/demo_nonrigid.dir/depend.make
@@ -70,18 +70,18 @@ include CMakeFiles/demo_nonrigid.dir/progress.make
 include CMakeFiles/demo_nonrigid.dir/flags.make
 
 CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o: CMakeFiles/demo_nonrigid.dir/flags.make
-CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_nonrigid.cpp
+CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_nonrigid.cpp
 CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o: CMakeFiles/demo_nonrigid.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o -MF CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o.d -o CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o -c /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_nonrigid.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o -MF CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o.d -o CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o -c /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_nonrigid.cpp
 
 CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_nonrigid.cpp > CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_nonrigid.cpp > CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.i
 
 CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_nonrigid.cpp -o CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_nonrigid.cpp -o CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.s
 
 # Object files for target demo_nonrigid
 demo_nonrigid_OBJECTS = \
@@ -92,17 +92,17 @@ demo_nonrigid_EXTERNAL_OBJECTS =
 
 demo_nonrigid: CMakeFiles/demo_nonrigid.dir/demo_nonrigid.cpp.o
 demo_nonrigid: CMakeFiles/demo_nonrigid.dir/build.make
-demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/build/libSFML_GRAPHICS_PIPELINE.a
-demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-system.so
-demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-window.so
-demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-graphics.so
+demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/build/libSFML_GRAPHICS_PIPELINE.a
+demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-system.so
+demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-window.so
+demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-graphics.so
 demo_nonrigid: /usr/lib/x86_64-linux-gnu/libGLEW.so
-demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/freetype-2.5.5/build/libfreetype.a
-demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/tinyobjloader/build/libtinyobjloader.a
+demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/freetype-2.5.5/build/libfreetype.a
+demo_nonrigid: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/tinyobjloader/build/libtinyobjloader.a
 demo_nonrigid: /usr/lib/x86_64-linux-gnu/libGL.so
 demo_nonrigid: /usr/lib/x86_64-linux-gnu/libGLU.so
 demo_nonrigid: CMakeFiles/demo_nonrigid.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable demo_nonrigid"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable demo_nonrigid"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/demo_nonrigid.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -114,6 +114,6 @@ CMakeFiles/demo_nonrigid.dir/clean:
 .PHONY : CMakeFiles/demo_nonrigid.dir/clean
 
 CMakeFiles/demo_nonrigid.dir/depend:
-	cd /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/demo_nonrigid.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles/demo_nonrigid.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/demo_nonrigid.dir/depend
 

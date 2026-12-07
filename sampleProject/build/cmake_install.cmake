@@ -1,4 +1,4 @@
-# Install script for directory: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject
+# Install script for directory: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -50,5 +50,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

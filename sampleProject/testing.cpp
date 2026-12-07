@@ -7,6 +7,64 @@
 #include <texturing/TexturedMeshRenderable.hpp>
 #include <cmath>
 
+
+void addTentacles(
+    const HierarchicalRenderablePtr& parentBody,
+    const ShaderProgramPtr& shader,
+    const glm::vec3& baseCenter,
+    float loopDuration,
+    unsigned int numKeyframes,
+    unsigned int numTentacles = 4u,
+    unsigned int numJoints = 5u,
+    float segmentLength = 0.7f,
+    float attachRadius = 0.55f,
+    bool indexed = false,
+    unsigned int slices = 20u,
+    bool vertexNormals = true)
+{
+    const float segmentScaleZ = segmentLength / 5.0f; // unit cylinder has height 5 along +Z
+    const glm::quat qDown = glm::angleAxis(float(M_PI) * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
+
+    for (unsigned int i = 0u; i < numTentacles; ++i) {
+        float theta = float(M_PI) * 0.25f + float(i) * float(M_PI) * 0.5f;
+        glm::vec3 attachPos(
+            baseCenter.x + attachRadius * std::cos(theta),
+            baseCenter.y,
+            baseCenter.z + attachRadius * std::sin(theta)
+        );
+        glm::quat qOrient = glm::angleAxis(float(M_PI) * 0.5f - theta, glm::vec3(0.0f, 1.0f, 0.0f)) * qDown;
+
+        HierarchicalRenderablePtr parent = parentBody;
+        for (unsigned int j = 0u; j < numJoints; ++j) {
+            CylinderMeshRenderablePtr joint = std::make_shared<CylinderMeshRenderable>(shader, indexed, slices, vertexNormals);
+            float radius = 0.15f - 0.025f * float(j);
+            joint->setLocalTransform(getScaleMatrix(radius, radius, segmentScaleZ));
+
+            glm::vec3 jointPos = (j == 0u) ? attachPos : glm::vec3(0.0f, 0.0f, segmentLength);
+            glm::quat baseRot = (j == 0u) ? qOrient : glm::quat();
+
+            // Traveling wave along the joints for a floating jellyfish motion
+            float jointLag = 0.55f * float(j) + 0.35f * float(i);
+            float outwardBias = (j == 0u) ? -0.25f : 0.05f;
+            float amplitude = (j == 0u) ? 0.22f : 0.28f;
+
+            for (unsigned int k = 0u; k <= numKeyframes; ++k) {
+                float t = loopDuration * float(k) / float(numKeyframes);
+                float wave = 2.0f * float(M_PI) * float(k) / float(numKeyframes) - jointLag;
+                float swingX = outwardBias + amplitude * std::sin(wave);
+                float swayY = 0.08f * std::cos(wave);
+                glm::quat qAnim = baseRot
+                                * glm::angleAxis(swingX, glm::vec3(1.0f, 0.0f, 0.0f))
+                                * glm::angleAxis(swayY, glm::vec3(0.0f, 1.0f, 0.0f));
+                joint->addGlobalTransformKeyframe(GeometricTransformation(jointPos, qAnim, glm::vec3(1.0f)), t);
+            }
+
+            HierarchicalRenderable::addChild(parent, joint);
+            parent = joint;
+        }
+    }
+}
+
 void initialize_scene( Viewer& viewer )
 {
     // Create a shader2 program
@@ -38,7 +96,7 @@ void initialize_scene( Viewer& viewer )
     // Create suzanne
     const std::string suzanne_path = "../../sfmlGraphicsPipeline/meshes/suzanne.obj";
     MeshRenderablePtr suzanne = std::make_shared<MeshRenderable>(flatShader2, suzanne_path);
-    suzanne->setGlobalTransform(getTranslationMatrix(5,0,0));
+    suzanne->setGlobalTransform(getTranslationMatrix(-5,10,0));
     // Add suzanne to the viewer
     viewer.addRenderable(suzanne);
 
@@ -82,55 +140,15 @@ void initialize_scene( Viewer& viewer )
         glm::quat bobTilt = glm::angleAxis(0.08f * std::sin(phase), glm::vec3(0.0f, 0.0f, 1.0f))
                           * glm::angleAxis(0.06f * std::cos(phase), glm::vec3(1.0f, 0.0f, 0.0f));
         bob->addGlobalTransformKeyframe(GeometricTransformation(bobPos, bobTilt, glm::vec3(1.0f)), t);
+        glm::vec3 suzannePos(-5.0f,  0.4f * std::sin(phase), 0.15f * std::cos(phase));
+        suzanne->addGlobalTransformKeyframe(GeometricTransformation(suzannePos, bobTilt, glm::vec3(1.0f)), t);
     }
 
-    // Add 4 jellyfish tentacles to bob, each with 5 joints
-    const unsigned int numTentacles = 4u;
-    const unsigned int numJoints = 5u;
-    const float segmentLength = 0.7f;
-    const float segmentScaleZ = segmentLength / 5.0f; // unit cylinder has height 5 along +Z
-    const float attachRadius = 0.55f;
+    // Add 4 jellyfish tentacles to bob and suzanne, each with 5 joints
     const glm::vec3 bobBaseCenter(-0.36f, 1.35f, 0.24f);
-    const glm::quat qDown = glm::angleAxis(float(M_PI) * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
-
-    for (unsigned int i = 0u; i < numTentacles; ++i) {
-        float theta = float(M_PI) * 0.25f + float(i) * float(M_PI) * 0.5f;
-        glm::vec3 attachPos(
-            bobBaseCenter.x + attachRadius * std::cos(theta),
-            bobBaseCenter.y,
-            bobBaseCenter.z + attachRadius * std::sin(theta)
-        );
-        glm::quat qOrient = glm::angleAxis(float(M_PI) * 0.5f - theta, glm::vec3(0.0f, 1.0f, 0.0f)) * qDown;
-
-        HierarchicalRenderablePtr parent = bob;
-        for (unsigned int j = 0u; j < numJoints; ++j) {
-            CylinderMeshRenderablePtr joint = std::make_shared<CylinderMeshRenderable>(flatShader2, indexed, slices, vertex_normals);
-            float radius = 0.15f - 0.025f * float(j);
-            joint->setLocalTransform(getScaleMatrix(radius, radius, segmentScaleZ));
-
-            glm::vec3 jointPos = (j == 0u) ? attachPos : glm::vec3(0.0f, 0.0f, segmentLength);
-            glm::quat baseRot = (j == 0u) ? qOrient : glm::quat();
-
-            // Traveling wave along the 5 joints for a floating jellyfish motion
-            float jointLag = 0.55f * float(j) + 0.35f * float(i);
-            float outwardBias = (j == 0u) ? -0.25f : 0.05f;
-            float amplitude = (j == 0u) ? 0.22f : 0.28f;
-
-            for (unsigned int k = 0u; k <= numKeyframes; ++k) {
-                float t = loopDuration * float(k) / float(numKeyframes);
-                float wave = 2.0f * float(M_PI) * float(k) / float(numKeyframes) - jointLag;
-                float swingX = outwardBias + amplitude * std::sin(wave);
-                float swayY = 0.08f * std::cos(wave);
-                glm::quat qAnim = baseRot
-                                * glm::angleAxis(swingX, glm::vec3(1.0f, 0.0f, 0.0f))
-                                * glm::angleAxis(swayY, glm::vec3(0.0f, 1.0f, 0.0f));
-                joint->addGlobalTransformKeyframe(GeometricTransformation(jointPos, qAnim, glm::vec3(1.0f)), t);
-            }
-
-            HierarchicalRenderable::addChild(parent, joint);
-            parent = joint;
-        }
-    }
+    const glm::vec3 suzanneBaseCenter(0.0f, -0.75f, 0.0f);
+    addTentacles(bob, flatShader2, bobBaseCenter, loopDuration, numKeyframes, 4u, 5u, 0.7f, 0.55f, indexed, slices, vertex_normals);
+    addTentacles(suzanne, flatShader2, suzanneBaseCenter, loopDuration, numKeyframes, 4u, 5u, 0.7f, 0.55f, indexed, slices, vertex_normals);
 
     // Add bob (and its tentacle hierarchy) to the viewer
     viewer.addRenderable(bob);

@@ -1,10 +1,10 @@
 CMakeFiles/testing.dir/testing.cpp.o: \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/testing.cpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/testing.cpp \
  /usr/include/stdc-predef.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/Viewer.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/Renderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/glm.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/_fixes.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/Viewer.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/Renderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/glm.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/_fixes.hpp \
  /usr/include/c++/13/cmath /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -75,9 +75,9 @@ CMakeFiles/testing.dir/testing.cpp.o: \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/float.h \
  /usr/include/c++/13/limits /usr/include/c++/13/cassert \
  /usr/include/assert.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/fwd.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_int.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/setup.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/fwd.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_int.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/setup.hpp \
  /usr/include/c++/13/cstddef \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h \
@@ -89,76 +89,76 @@ CMakeFiles/testing.dir/testing.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_float.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/precision.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/vec2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec2.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/vec3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec3.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/vec4.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec4.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec4.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat2x2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x2.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat2x3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x3.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat2x4.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x4.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x4.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat3x2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x2.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat3x3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x3.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat3x4.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x4.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x4.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat4x2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x2.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat4x3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x3.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat4x4.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x4.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x4.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/trigonometric.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_trigonometric.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_trigonometric.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/_vectorize.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec1.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec1.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/exponential.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_exponential.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_exponential.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_vector_relational.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_vector_relational.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/common.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_common.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/_fixes.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_common.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/packing.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_packing.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_packing.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_half.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_half.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/geometric.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_geometric.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_geometric.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/matrix.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_matrix.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_matrix.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/vector_relational.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/integer.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_integer.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_integer.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_float.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/precision.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/vec2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec2.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/vec3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec3.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/vec4.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec4.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec4.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat2x2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x2.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat2x3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x3.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat2x4.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x4.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat2x4.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat3x2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x2.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat3x3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x3.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat3x4.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x4.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat3x4.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat4x2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x2.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat4x3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x3.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/mat4x4.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x4.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_mat4x4.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/trigonometric.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_trigonometric.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_trigonometric.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/_vectorize.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec1.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_vec1.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/exponential.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_exponential.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_exponential.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_vector_relational.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_vector_relational.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/common.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_common.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/_fixes.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_common.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/packing.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_packing.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_packing.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_half.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/type_half.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/geometric.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_geometric.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_geometric.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/matrix.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_matrix.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_matrix.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/vector_relational.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/integer.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_integer.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/detail/func_integer.inl \
  /usr/include/c++/13/unordered_set /usr/include/c++/13/initializer_list \
  /usr/include/c++/13/bits/unordered_set.h \
  /usr/include/c++/13/bits/hashtable.h \
@@ -236,7 +236,7 @@ CMakeFiles/testing.dir/testing.cpp.o: \
  /usr/include/c++/13/bits/stl_vector.h \
  /usr/include/c++/13/bits/stl_bvector.h \
  /usr/include/c++/13/bits/vector.tcc \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/ShaderProgram.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/ShaderProgram.hpp \
  /usr/include/c++/13/string /usr/include/c++/13/bits/char_traits.h \
  /usr/include/c++/13/bits/localefwd.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++locale.h \
@@ -260,14 +260,14 @@ CMakeFiles/testing.dir/testing.cpp.o: \
  /usr/include/c++/13/bits/basic_string.tcc \
  /usr/include/c++/13/unordered_map \
  /usr/include/c++/13/bits/unordered_map.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Config.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Clock.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Export.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Time.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Err.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Config.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Clock.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Export.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Time.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Err.hpp \
  /usr/include/c++/13/ostream /usr/include/c++/13/ios \
  /usr/include/c++/13/bits/ios_base.h \
  /usr/include/c++/13/bits/locale_classes.h \
@@ -285,15 +285,15 @@ CMakeFiles/testing.dir/testing.cpp.o: \
  /usr/include/c++/13/bits/locale_facets.tcc \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/FileInputStream.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/InputStream.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/NonCopyable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Lock.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/MemoryInputStream.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Mutex.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Sleep.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/String.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Utf.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/FileInputStream.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/InputStream.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/NonCopyable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Lock.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/MemoryInputStream.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Mutex.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Sleep.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/String.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Utf.hpp \
  /usr/include/c++/13/algorithm /usr/include/c++/13/bits/stl_algo.h \
  /usr/include/c++/13/bits/algorithmfwd.h \
  /usr/include/c++/13/bits/stl_heap.h \
@@ -304,122 +304,122 @@ CMakeFiles/testing.dir/testing.cpp.o: \
  /usr/include/libintl.h /usr/include/c++/13/bits/codecvt.h \
  /usr/include/c++/13/bits/locale_facets_nonio.tcc \
  /usr/include/c++/13/bits/locale_conv.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Utf.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Utf.inl \
  /usr/include/c++/13/iterator /usr/include/c++/13/bits/stream_iterator.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/String.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Thread.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Thread.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/ThreadLocal.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/ThreadLocalPtr.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/ThreadLocalPtr.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Vector2.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Vector2.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Vector3.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Vector3.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Clipboard.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Export.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Context.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/GlResource.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/ContextSettings.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Cursor.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Event.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Joystick.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Keyboard.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Mouse.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Sensor.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Touch.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/VideoMode.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Window.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/WindowBase.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Vulkan.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/WindowHandle.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/WindowStyle.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/BlendMode.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Export.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/CircleShape.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Shape.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Drawable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RenderStates.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Transform.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Rect.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Rect.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Transformable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/VertexArray.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Vertex.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Color.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/PrimitiveType.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/ConvexShape.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Font.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Glyph.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Texture.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Image.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/String.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Thread.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Thread.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/ThreadLocal.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/ThreadLocalPtr.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/ThreadLocalPtr.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Vector2.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Vector2.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Vector3.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/System/Vector3.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Clipboard.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Export.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Context.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/GlResource.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/ContextSettings.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Cursor.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Event.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Joystick.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Keyboard.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Mouse.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Sensor.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Touch.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/VideoMode.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Window.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/WindowBase.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/Vulkan.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/WindowHandle.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Window/WindowStyle.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/BlendMode.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Export.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/CircleShape.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Shape.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Drawable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RenderStates.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Transform.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Rect.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Rect.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Transformable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/VertexArray.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Vertex.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Color.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/PrimitiveType.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/ConvexShape.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Font.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Glyph.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Texture.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Image.hpp \
  /usr/include/c++/13/map /usr/include/c++/13/bits/stl_tree.h \
  /usr/include/c++/13/bits/stl_map.h \
  /usr/include/c++/13/bits/stl_multimap.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RectangleShape.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RenderTarget.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/View.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RenderTexture.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RenderWindow.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Shader.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Glsl.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Glsl.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Sprite.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Text.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/VertexBuffer.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/Camera.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glew-1.13.0/include/GL/glew.h \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RectangleShape.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RenderTarget.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/View.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RenderTexture.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/RenderWindow.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Shader.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Glsl.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Glsl.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Sprite.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/Text.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/Graphics/VertexBuffer.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/Camera.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glew-1.13.0/include/GL/glew.h \
  /usr/include/GL/glu.h /usr/include/GL/gl.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/OpenGL.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/Utils.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/GeometricTransformation.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/quaternion.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/../gtc/constants.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/../gtc/constants.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/quaternion.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/Plane.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/include/SFML/OpenGL.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/Utils.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/GeometricTransformation.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/quaternion.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/../gtc/constants.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/../gtc/constants.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/quaternion.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/Plane.hpp \
  /usr/include/c++/13/array /usr/include/c++/13/compare \
  /usr/include/c++/13/utility /usr/include/c++/13/bits/stl_relops.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/io.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/../gtx/quaternion.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/../gtx/../gtx/norm.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/../gtx/../gtx/norm.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/../gtx/quaternion.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/io.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/io.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/../gtx/quaternion.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/../gtx/../gtx/norm.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/../gtx/../gtx/norm.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/../gtx/quaternion.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/io.inl \
  /usr/include/c++/13/iomanip \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/matrix_transform.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/matrix_transform.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/matrix_transform.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/matrix_transform.inl \
  /usr/include/c++/13/iostream /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/Camera.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/KeyframedHierarchicalRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/HierarchicalRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/KeyframeCollection.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/lighting/Light.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/matrix_decompose.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/matrix_decompose.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/lighting/../Utils.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/lighting/./../../include/gl_helper.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/lighting/./../../include/ShaderProgram.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/lighting/./../../include/KeyframedHierarchicalRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/FPSCounter.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/Camera.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/KeyframedHierarchicalRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/HierarchicalRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/KeyframeCollection.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/lighting/Light.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/matrix_decompose.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtx/matrix_decompose.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/lighting/../Utils.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/lighting/./../../include/gl_helper.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/lighting/./../../include/ShaderProgram.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/lighting/./../../include/KeyframedHierarchicalRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/FPSCounter.hpp \
  /usr/include/c++/13/chrono /usr/include/c++/13/bits/chrono.h \
  /usr/include/c++/13/ratio /usr/include/c++/13/bits/parse_numbers.h \
  /usr/include/c++/13/set /usr/include/c++/13/bits/stl_set.h \
  /usr/include/c++/13/bits/stl_multiset.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/type_precision.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/../gtc/vec1.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/../gtc/vec1.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/type_precision.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/type_ptr.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/type_precision.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/../gtc/vec1.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/../gtc/vec1.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/type_precision.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/type_ptr.hpp \
  /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/type_ptr.inl \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/ShaderProgram.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/CylinderMeshRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/MeshRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/KeyframedHierarchicalRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/MeshRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/FrameRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/HierarchicalRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/texturing/TexturedMeshRenderable.hpp \
- /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/include/texturing/./../MeshRenderable.hpp
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/glm-0.9.7.1/glm/gtc/type_ptr.inl \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/ShaderProgram.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/CylinderMeshRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/MeshRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/KeyframedHierarchicalRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/MeshRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/FrameRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/HierarchicalRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/texturing/TexturedMeshRenderable.hpp \
+ /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/include/texturing/./../MeshRenderable.hpp

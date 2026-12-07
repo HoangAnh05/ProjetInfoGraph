@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_moving_lights.cpp" "CMakeFiles/demo_moving_lights.dir/demo_moving_lights.cpp.o" "gcc" "CMakeFiles/demo_moving_lights.dir/demo_moving_lights.cpp.o.d"
+  "/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_moving_lights.cpp" "CMakeFiles/demo_moving_lights.dir/demo_moving_lights.cpp.o" "gcc" "CMakeFiles/demo_moving_lights.dir/demo_moving_lights.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

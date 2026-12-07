@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/practical6.cpp" "CMakeFiles/practical6.dir/practical6.cpp.o" "gcc" "CMakeFiles/practical6.dir/practical6.cpp.o.d"
+  "/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/practical6.cpp" "CMakeFiles/practical6.dir/practical6.cpp.o" "gcc" "CMakeFiles/practical6.dir/practical6.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

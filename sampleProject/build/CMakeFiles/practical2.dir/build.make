@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject
+CMAKE_SOURCE_DIR = /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build
+CMAKE_BINARY_DIR = /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/practical2.dir/depend.make
@@ -70,18 +70,18 @@ include CMakeFiles/practical2.dir/progress.make
 include CMakeFiles/practical2.dir/flags.make
 
 CMakeFiles/practical2.dir/practical2.cpp.o: CMakeFiles/practical2.dir/flags.make
-CMakeFiles/practical2.dir/practical2.cpp.o: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/practical2.cpp
+CMakeFiles/practical2.dir/practical2.cpp.o: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/practical2.cpp
 CMakeFiles/practical2.dir/practical2.cpp.o: CMakeFiles/practical2.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/practical2.dir/practical2.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/practical2.dir/practical2.cpp.o -MF CMakeFiles/practical2.dir/practical2.cpp.o.d -o CMakeFiles/practical2.dir/practical2.cpp.o -c /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/practical2.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/practical2.dir/practical2.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/practical2.dir/practical2.cpp.o -MF CMakeFiles/practical2.dir/practical2.cpp.o.d -o CMakeFiles/practical2.dir/practical2.cpp.o -c /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/practical2.cpp
 
 CMakeFiles/practical2.dir/practical2.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/practical2.dir/practical2.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/practical2.cpp > CMakeFiles/practical2.dir/practical2.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/practical2.cpp > CMakeFiles/practical2.dir/practical2.cpp.i
 
 CMakeFiles/practical2.dir/practical2.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/practical2.dir/practical2.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/practical2.cpp -o CMakeFiles/practical2.dir/practical2.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/practical2.cpp -o CMakeFiles/practical2.dir/practical2.cpp.s
 
 # Object files for target practical2
 practical2_OBJECTS = \
@@ -92,17 +92,17 @@ practical2_EXTERNAL_OBJECTS =
 
 practical2: CMakeFiles/practical2.dir/practical2.cpp.o
 practical2: CMakeFiles/practical2.dir/build.make
-practical2: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/build/libSFML_GRAPHICS_PIPELINE.a
-practical2: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-system.so
-practical2: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-window.so
-practical2: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-graphics.so
+practical2: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/build/libSFML_GRAPHICS_PIPELINE.a
+practical2: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-system.so
+practical2: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-window.so
+practical2: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-graphics.so
 practical2: /usr/lib/x86_64-linux-gnu/libGLEW.so
-practical2: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/freetype-2.5.5/build/libfreetype.a
-practical2: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/tinyobjloader/build/libtinyobjloader.a
+practical2: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/freetype-2.5.5/build/libfreetype.a
+practical2: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/tinyobjloader/build/libtinyobjloader.a
 practical2: /usr/lib/x86_64-linux-gnu/libGL.so
 practical2: /usr/lib/x86_64-linux-gnu/libGLU.so
 practical2: CMakeFiles/practical2.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable practical2"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable practical2"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/practical2.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -114,6 +114,6 @@ CMakeFiles/practical2.dir/clean:
 .PHONY : CMakeFiles/practical2.dir/clean
 
 CMakeFiles/practical2.dir/depend:
-	cd /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/practical2.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles/practical2.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/practical2.dir/depend
 

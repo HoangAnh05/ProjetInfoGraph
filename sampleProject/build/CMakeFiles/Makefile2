@@ -54,10 +54,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject
+CMAKE_SOURCE_DIR = /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build
+CMAKE_BINARY_DIR = /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -103,14 +103,14 @@ clean: CMakeFiles/testing.dir/clean
 CMakeFiles/demo_cubemap_blurring.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/demo_cubemap_blurring.dir/build.make CMakeFiles/demo_cubemap_blurring.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/demo_cubemap_blurring.dir/build.make CMakeFiles/demo_cubemap_blurring.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=1,2 "Built target demo_cubemap_blurring"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=1,2 "Built target demo_cubemap_blurring"
 .PHONY : CMakeFiles/demo_cubemap_blurring.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/demo_cubemap_blurring.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/demo_cubemap_blurring.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/demo_cubemap_blurring.dir/rule
 
 # Convenience name for target.
@@ -129,14 +129,14 @@ CMakeFiles/demo_cubemap_blurring.dir/clean:
 CMakeFiles/demo_environment_lighting.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/demo_environment_lighting.dir/build.make CMakeFiles/demo_environment_lighting.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/demo_environment_lighting.dir/build.make CMakeFiles/demo_environment_lighting.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=3,4 "Built target demo_environment_lighting"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=3,4 "Built target demo_environment_lighting"
 .PHONY : CMakeFiles/demo_environment_lighting.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/demo_environment_lighting.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/demo_environment_lighting.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/demo_environment_lighting.dir/rule
 
 # Convenience name for target.
@@ -155,14 +155,14 @@ CMakeFiles/demo_environment_lighting.dir/clean:
 CMakeFiles/demo_moving_lights.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/demo_moving_lights.dir/build.make CMakeFiles/demo_moving_lights.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/demo_moving_lights.dir/build.make CMakeFiles/demo_moving_lights.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=5,6 "Built target demo_moving_lights"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=5,6 "Built target demo_moving_lights"
 .PHONY : CMakeFiles/demo_moving_lights.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/demo_moving_lights.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/demo_moving_lights.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/demo_moving_lights.dir/rule
 
 # Convenience name for target.
@@ -181,14 +181,14 @@ CMakeFiles/demo_moving_lights.dir/clean:
 CMakeFiles/demo_nonrigid.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/demo_nonrigid.dir/build.make CMakeFiles/demo_nonrigid.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/demo_nonrigid.dir/build.make CMakeFiles/demo_nonrigid.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=7,8 "Built target demo_nonrigid"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=7,8 "Built target demo_nonrigid"
 .PHONY : CMakeFiles/demo_nonrigid.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/demo_nonrigid.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/demo_nonrigid.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/demo_nonrigid.dir/rule
 
 # Convenience name for target.
@@ -207,14 +207,14 @@ CMakeFiles/demo_nonrigid.dir/clean:
 CMakeFiles/practical1.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical1.dir/build.make CMakeFiles/practical1.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical1.dir/build.make CMakeFiles/practical1.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=9,10 "Built target practical1"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=9,10 "Built target practical1"
 .PHONY : CMakeFiles/practical1.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/practical1.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/practical1.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/practical1.dir/rule
 
 # Convenience name for target.
@@ -233,14 +233,14 @@ CMakeFiles/practical1.dir/clean:
 CMakeFiles/practical2.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical2.dir/build.make CMakeFiles/practical2.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical2.dir/build.make CMakeFiles/practical2.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=11,12 "Built target practical2"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=11,12 "Built target practical2"
 .PHONY : CMakeFiles/practical2.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/practical2.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/practical2.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/practical2.dir/rule
 
 # Convenience name for target.
@@ -259,14 +259,14 @@ CMakeFiles/practical2.dir/clean:
 CMakeFiles/practical3.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical3.dir/build.make CMakeFiles/practical3.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical3.dir/build.make CMakeFiles/practical3.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=13,14 "Built target practical3"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=13,14 "Built target practical3"
 .PHONY : CMakeFiles/practical3.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/practical3.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/practical3.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/practical3.dir/rule
 
 # Convenience name for target.
@@ -285,14 +285,14 @@ CMakeFiles/practical3.dir/clean:
 CMakeFiles/practical4.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical4.dir/build.make CMakeFiles/practical4.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical4.dir/build.make CMakeFiles/practical4.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=15,16 "Built target practical4"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=15,16 "Built target practical4"
 .PHONY : CMakeFiles/practical4.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/practical4.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/practical4.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/practical4.dir/rule
 
 # Convenience name for target.
@@ -311,14 +311,14 @@ CMakeFiles/practical4.dir/clean:
 CMakeFiles/practical5.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical5.dir/build.make CMakeFiles/practical5.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical5.dir/build.make CMakeFiles/practical5.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=17,18 "Built target practical5"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=17,18 "Built target practical5"
 .PHONY : CMakeFiles/practical5.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/practical5.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/practical5.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/practical5.dir/rule
 
 # Convenience name for target.
@@ -337,14 +337,14 @@ CMakeFiles/practical5.dir/clean:
 CMakeFiles/practical6.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical6.dir/build.make CMakeFiles/practical6.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical6.dir/build.make CMakeFiles/practical6.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=19,20 "Built target practical6"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=19,20 "Built target practical6"
 .PHONY : CMakeFiles/practical6.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/practical6.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/practical6.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/practical6.dir/rule
 
 # Convenience name for target.
@@ -363,14 +363,14 @@ CMakeFiles/practical6.dir/clean:
 CMakeFiles/practical7.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical7.dir/build.make CMakeFiles/practical7.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/practical7.dir/build.make CMakeFiles/practical7.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=21,22 "Built target practical7"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=21,22 "Built target practical7"
 .PHONY : CMakeFiles/practical7.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/practical7.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/practical7.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/practical7.dir/rule
 
 # Convenience name for target.
@@ -389,14 +389,14 @@ CMakeFiles/practical7.dir/clean:
 CMakeFiles/testing.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/testing.dir/build.make CMakeFiles/testing.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/testing.dir/build.make CMakeFiles/testing.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=23,24 "Built target testing"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=23,24 "Built target testing"
 .PHONY : CMakeFiles/testing.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/testing.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/testing.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles 0
 .PHONY : CMakeFiles/testing.dir/rule
 
 # Convenience name for target.

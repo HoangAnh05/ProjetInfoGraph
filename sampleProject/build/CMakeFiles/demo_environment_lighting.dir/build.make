@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject
+CMAKE_SOURCE_DIR = /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build
+CMAKE_BINARY_DIR = /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/demo_environment_lighting.dir/depend.make
@@ -70,18 +70,18 @@ include CMakeFiles/demo_environment_lighting.dir/progress.make
 include CMakeFiles/demo_environment_lighting.dir/flags.make
 
 CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o: CMakeFiles/demo_environment_lighting.dir/flags.make
-CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_environment_lighting.cpp
+CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_environment_lighting.cpp
 CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o: CMakeFiles/demo_environment_lighting.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o -MF CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o.d -o CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o -c /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_environment_lighting.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o -MF CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o.d -o CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o -c /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_environment_lighting.cpp
 
 CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_environment_lighting.cpp > CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_environment_lighting.cpp > CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.i
 
 CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/demo_environment_lighting.cpp -o CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/demo_environment_lighting.cpp -o CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.s
 
 # Object files for target demo_environment_lighting
 demo_environment_lighting_OBJECTS = \
@@ -92,17 +92,17 @@ demo_environment_lighting_EXTERNAL_OBJECTS =
 
 demo_environment_lighting: CMakeFiles/demo_environment_lighting.dir/demo_environment_lighting.cpp.o
 demo_environment_lighting: CMakeFiles/demo_environment_lighting.dir/build.make
-demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/build/libSFML_GRAPHICS_PIPELINE.a
-demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-system.so
-demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-window.so
-demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-graphics.so
+demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/build/libSFML_GRAPHICS_PIPELINE.a
+demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-system.so
+demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-window.so
+demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/SFML-2.6.2/lib/libsfml-graphics.so
 demo_environment_lighting: /usr/lib/x86_64-linux-gnu/libGLEW.so
-demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/freetype-2.5.5/build/libfreetype.a
-demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/../sfmlGraphicsPipeline/extlib/tinyobjloader/build/libtinyobjloader.a
+demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/freetype-2.5.5/build/libfreetype.a
+demo_environment_lighting: /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/../sfmlGraphicsPipeline/extlib/tinyobjloader/build/libtinyobjloader.a
 demo_environment_lighting: /usr/lib/x86_64-linux-gnu/libGL.so
 demo_environment_lighting: /usr/lib/x86_64-linux-gnu/libGLU.so
 demo_environment_lighting: CMakeFiles/demo_environment_lighting.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable demo_environment_lighting"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable demo_environment_lighting"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/demo_environment_lighting.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -114,6 +114,6 @@ CMakeFiles/demo_environment_lighting.dir/clean:
 .PHONY : CMakeFiles/demo_environment_lighting.dir/clean
 
 CMakeFiles/demo_environment_lighting.dir/depend:
-	cd /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/demo_environment_lighting.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build /home/anh/Documents/INFO4a/TP_infographic/ProjetInfoGraph/sampleProject/build/CMakeFiles/demo_environment_lighting.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/demo_environment_lighting.dir/depend
 
