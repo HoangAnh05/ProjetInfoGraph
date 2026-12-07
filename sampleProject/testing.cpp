@@ -111,37 +111,6 @@ void initialize_scene( Viewer& viewer )
     // Add the shader program to the viewer
     viewer.addShaderProgram( flatShader );
 
-	// Create a cylinder
-    // See CylinderMeshRenderable.cpp 
-    CylinderMeshRenderablePtr cylinder = std::make_shared<CylinderMeshRenderable>(flatShader2, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
-
-    // Add the cylinder to the viewer
-    viewer.addRenderable(cylinder);
-    
-    // Create suzanne
-    const std::string suzanne_path = SFML_GRAPHICS_ASSET_DIR "/meshes/suzanne.obj";
-    MeshRenderablePtr suzanne = std::make_shared<MeshRenderable>(flatShader2, suzanne_path);
-    suzanne->setGlobalTransform(getTranslationMatrix(-5, 10, 0));
-    addFloatingAnimation(suzanne, glm::vec3(-5.0f, 0.0f, 0.0f));
-    addTentacles(suzanne, flatShader2, glm::vec3(0.0f, -0.75f, 0.0f), loopDuration, numKeyframes);
-    // Add suzanne to the viewer
-    viewer.addRenderable(suzanne);
-
-    // Create cat
-    const std::string cat_path = SFML_GRAPHICS_ASSET_DIR "/meshes/cat.obj";
-    MeshRenderablePtr cat = std::make_shared<MeshRenderable>(flatShader2, cat_path);
-    //cat->setGlobalTransform(getTranslationMatrix(0.0f,0.0f,5.0f)*getRotationMatrix(glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f)));
-    cat->setGlobalTransform(glm::mat4(1.0));
-
-    cat->addGlobalTransformKeyframe( GeometricTransformation(glm::vec3{0,0,5}, glm::quat(glm::vec3{1.57f, 0, 0}), glm::vec3{1,1,1}), 0.0f);
-    cat->addGlobalTransformKeyframe( GeometricTransformation(glm::vec3{0,0,5}, glm::quat(glm::vec3{1.57f, 0, 6.28f/3.0f}), glm::vec3{1,1,1}), 1.33f);
-    cat->addGlobalTransformKeyframe( GeometricTransformation(glm::vec3{0,0,5}, glm::quat(glm::vec3{1.57f, 0, 6.28f/1.5f}), glm::vec3{1,1,1}), 2.66f);
-    cat->addGlobalTransformKeyframe( GeometricTransformation(glm::vec3{0,0,5}, glm::quat(glm::vec3{1.57f, 0, 6.28f}), glm::vec3{1,1,1}), 4.0f);
-
-    
-
-    // Add cat to the viewer
-    viewer.addRenderable(cat);
 
     
     // Create a simple texture shader program
