@@ -9,8 +9,8 @@
 void initialize_scene( Viewer& viewer )
 {
 	ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(
-        "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-        "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
 
 	viewer.addShaderProgram(flatShader);
 	
@@ -20,10 +20,10 @@ void initialize_scene( Viewer& viewer )
 
 	// TODO: Add an hierarchical structure of 3D objects.
 	// create programs ( you can use the same program for both the child and parent )
-	ShaderProgramPtr parentProg = std::make_shared < ShaderProgram >("../../sfmlGraphicsPipeline/shaders/flatVertex2.glsl",
-        "../../sfmlGraphicsPipeline/shaders/flatFragment2.glsl"); 
-	ShaderProgramPtr childProg = std::make_shared < ShaderProgram >("../../sfmlGraphicsPipeline/shaders/flatVertex2.glsl",
-        "../../sfmlGraphicsPipeline/shaders/flatFragment2.glsl") ;
+	ShaderProgramPtr parentProg = std::make_shared < ShaderProgram >(SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex2.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment2.glsl");
+	ShaderProgramPtr childProg = std::make_shared < ShaderProgram >(SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex2.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment2.glsl") ;
 	viewer.addShaderProgram ( parentProg ) ;
 	viewer.addShaderProgram ( childProg ) ;
 

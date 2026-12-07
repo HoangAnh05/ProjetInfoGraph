@@ -1,3 +1,7 @@
 /sampleProject/build/
 /sfmlGraphicsPipeline/build/
 /sfmlGraphicsPipeline/extlib/freetype-2.5.5/build/
+
+# Keep mesh assets visible even when global rules ignore *.obj.
+!/sfmlGraphicsPipeline/meshes/
+!/sfmlGraphicsPipeline/meshes/**

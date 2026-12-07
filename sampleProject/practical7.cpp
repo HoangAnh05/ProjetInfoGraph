@@ -19,8 +19,8 @@ void initialize_scene( Viewer& viewer )
     //Position the camera
     
     //Default shader
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
     viewer.addShaderProgram( flatShader );
 
     //Add a 3D frame to the viewer
@@ -29,16 +29,16 @@ void initialize_scene( Viewer& viewer )
 
     //Textured shader
     //    ShaderProgramPtr texShader = std::make_shared<ShaderProgram>("../shaders/textureVertex.glsl","../shaders/textureFragment.glsl");
-    ShaderProgramPtr texShader = std::make_shared<ShaderProgram>(   "../../sfmlGraphicsPipeline/shaders/simpleTextureVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/simpleTextureFragment.glsl");
+    ShaderProgramPtr texShader = std::make_shared<ShaderProgram>(   SFML_GRAPHICS_ASSET_DIR "/shaders/simpleTextureVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/simpleTextureFragment.glsl");
     viewer.addShaderProgram( texShader );
 
 
     { // Exercice 1 : Textured bunny
         /*
         viewer.getCamera().setViewMatrix( glm::lookAt( glm::vec3(0, 0, 2 ), glm::vec3(0, 0, 0), glm::vec3( 0, 1, 0 ) ) );
-        std::string bunny_mesh_path = "./../../sfmlGraphicsPipeline/meshes/bunny.obj";
-        std::string bunny_texture_path = "./../../sfmlGraphicsPipeline/textures/bunny_texture.png";
+        std::string bunny_mesh_path = SFML_GRAPHICS_ASSET_DIR "/meshes/bunny.obj";
+        std::string bunny_texture_path = SFML_GRAPHICS_ASSET_DIR "/textures/bunny_texture.png";
         auto bunny = std::make_shared<TexturedMeshRenderable>(texShader, bunny_mesh_path, bunny_texture_path);
         viewer.addRenderable(bunny);
         */
@@ -48,7 +48,7 @@ void initialize_scene( Viewer& viewer )
     { // Exercice 2 & 3 : wrapping & filtering options
         /*
         viewer.getCamera().setViewMatrix( glm::lookAt( glm::vec3(0, 0, 8 ), glm::vec3(0, 0, 0), glm::vec3( 0, 1, 0 ) ) );
-        std::string filename = "./../../sfmlGraphicsPipeline/textures/grass_texture.png";
+        std::string filename = SFML_GRAPHICS_ASSET_DIR "/textures/grass_texture.png";
         TexturedPlaneRenderablePtr texPlane = std::make_shared<TexturedPlaneRenderable>(texShader, filename);
         texPlane->setGlobalTransform(getScaleMatrix(10));
         viewer.addRenderable(texPlane);
@@ -59,11 +59,11 @@ void initialize_scene( Viewer& viewer )
         /*
         viewer.getCamera().setViewMatrix( glm::lookAt( glm::vec3(1, 1, 2 ), glm::vec3(1, 0, 0), glm::vec3( 0, 1, 0 ) ) );
         std::vector<std::string> mipmaps_filenames = {
-            "./../../sfmlGraphicsPipeline/textures/mipmap1.png",
-            "./../../sfmlGraphicsPipeline/textures/mipmap2.png",
-            "./../../sfmlGraphicsPipeline/textures/mipmap3.png",
-            "./../../sfmlGraphicsPipeline/textures/mipmap4.png",
-            "./../../sfmlGraphicsPipeline/textures/mipmap5.png",
+            SFML_GRAPHICS_ASSET_DIR "/textures/mipmap1.png",
+            SFML_GRAPHICS_ASSET_DIR "/textures/mipmap2.png",
+            SFML_GRAPHICS_ASSET_DIR "/textures/mipmap3.png",
+            SFML_GRAPHICS_ASSET_DIR "/textures/mipmap4.png",
+            SFML_GRAPHICS_ASSET_DIR "/textures/mipmap5.png",
         };
         auto mmcube = std::make_shared<MipMapCubeRenderable>(texShader, mipmaps_filenames);
         viewer.addRenderable(mmcube);
@@ -77,20 +77,20 @@ void initialize_scene( Viewer& viewer )
         /*
         viewer.getCamera().setViewMatrix( glm::lookAt( glm::vec3(1, 1, 2 ), glm::vec3(1, 0, 0), glm::vec3( 0, 1, 0 ) ) );
         ShaderProgramPtr multiTexShader = std::make_shared<ShaderProgram>(
-            "../../sfmlGraphicsPipeline/shaders/multiTextureVertex.glsl",
-            "../../sfmlGraphicsPipeline/shaders/multiTextureFragment.glsl");
+            SFML_GRAPHICS_ASSET_DIR "/shaders/multiTextureVertex.glsl",
+            SFML_GRAPHICS_ASSET_DIR "/shaders/multiTextureFragment.glsl");
         ShaderProgramPtr multiTexNormalShader = std::make_shared<ShaderProgram>(
-            "../../sfmlGraphicsPipeline/shaders/multiTextureVertex.glsl",
-            "../../sfmlGraphicsPipeline/shaders/multiTextureNormalFragment.glsl");
+            SFML_GRAPHICS_ASSET_DIR "/shaders/multiTextureVertex.glsl",
+            SFML_GRAPHICS_ASSET_DIR "/shaders/multiTextureNormalFragment.glsl");
         viewer.addShaderProgram( multiTexShader );
         viewer.addShaderProgram( multiTexNormalShader );
         
-        std::string texture1_path = "./../../sfmlGraphicsPipeline/textures/crate.jpg";
-        std::string texture2_path = "./../../sfmlGraphicsPipeline/textures/halflife.png";
+        std::string texture1_path = SFML_GRAPHICS_ASSET_DIR "/textures/crate.jpg";
+        std::string texture2_path = SFML_GRAPHICS_ASSET_DIR "/textures/halflife.png";
         auto mtcube = std::make_shared<MultiTexturedCubeRenderable>(multiTexShader, texture1_path, texture2_path);
         viewer.addRenderable(mtcube);
 
-        std::string normal_map_path = "./../../sfmlGraphicsPipeline/textures/crate_normal.jpg";
+        std::string normal_map_path = SFML_GRAPHICS_ASSET_DIR "/textures/crate_normal.jpg";
         auto mtcube2 = std::make_shared<MultiTexturedCubeRenderable>(multiTexNormalShader, texture1_path, normal_map_path);
         viewer.addRenderable(mtcube2);
         mtcube2->setGlobalTransform(getTranslationMatrix(2,0,0));
@@ -99,11 +99,11 @@ void initialize_scene( Viewer& viewer )
     { // Exercice 6 : cubemap
         
         viewer.getCamera().setViewMatrix( glm::lookAt( glm::vec3(1, 1, 1 ), glm::vec3(0, 0, 0), glm::vec3( 0, 1, 0 ) ) );
-        ShaderProgramPtr cubeMapShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/cubeMapVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/cubeMapFragment.glsl");
+        ShaderProgramPtr cubeMapShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/cubeMapVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/cubeMapFragment.glsl");
         viewer.addShaderProgram(cubeMapShader);
         
-        std::string cubemap_dir = "../../sfmlGraphicsPipeline/textures/skybox";
+        std::string cubemap_dir = SFML_GRAPHICS_ASSET_DIR "/textures/skybox";
         auto cubemap = std::make_shared<CubeMapRenderable>(cubeMapShader, cubemap_dir);
 
         viewer.addRenderable(cubemap);

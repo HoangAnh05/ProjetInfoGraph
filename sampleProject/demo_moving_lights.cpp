@@ -18,17 +18,17 @@ void initialize_scene( Viewer& viewer )
 {
     //Position the camera
     viewer.getCamera().setViewMatrix( glm::lookAt( glm::vec3(5, 5, 5 ), glm::vec3(0, 0, 0), glm::vec3( 0, 1, 0 ) ) );
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
-    ShaderProgramPtr cubeMapShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/cubeMapVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/cubeMapFragment.glsl");
-    ShaderProgramPtr phongShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/phongVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/phongFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
+    ShaderProgramPtr cubeMapShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/cubeMapVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/cubeMapFragment.glsl");
+    ShaderProgramPtr phongShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/phongVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/phongFragment.glsl");
     viewer.addShaderProgram(flatShader);
     viewer.addShaderProgram(cubeMapShader);
     viewer.addShaderProgram(phongShader);
     
-    std::string cubemap_dir = "../../sfmlGraphicsPipeline/textures/skybox2";
+    std::string cubemap_dir = SFML_GRAPHICS_ASSET_DIR "/textures/skybox2";
     auto cubemap = std::make_shared<CubeMapRenderable>(cubeMapShader, cubemap_dir);
 
     viewer.addRenderable(cubemap);
@@ -43,7 +43,7 @@ void initialize_scene( Viewer& viewer )
     lighted_cube->setLocalTransform(getScaleMatrix(5,.2,5));   
     viewer.addRenderable(lighted_cube);
     
-    std::string bunny_obj_path = "../../sfmlGraphicsPipeline/meshes/bunny.obj";
+    std::string bunny_obj_path = SFML_GRAPHICS_ASSET_DIR "/meshes/bunny.obj";
     LightedMeshRenderablePtr lighted_bunny = std::make_shared<LightedMeshRenderable>(phongShader, bunny_obj_path, mat);
     lighted_bunny->setGlobalTransform(getTranslationMatrix(0,1,0));
     lighted_bunny->setLocalTransform(getScaleMatrix(2,2,2));

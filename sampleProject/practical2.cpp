@@ -9,16 +9,16 @@ void initialize_scene( Viewer& viewer )
 {
     // Create a shader2 program
 	ShaderProgramPtr flatShader2 = std::make_shared<ShaderProgram>(
-        "../../sfmlGraphicsPipeline/shaders/flatVertex2.glsl",
-        "../../sfmlGraphicsPipeline/shaders/flatFragment2.glsl");
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex2.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment2.glsl");
 
     // Add the shader2 program to the viewer
     viewer.addShaderProgram( flatShader2 );
 
     // Create a shader program
 	ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(
-        "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-        "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
 
     // Add the shader program to the viewer
     viewer.addShaderProgram( flatShader );
@@ -34,14 +34,14 @@ void initialize_scene( Viewer& viewer )
     viewer.addRenderable(cylinder);
     
     // Create suzanne
-    const std::string suzanne_path = "../../sfmlGraphicsPipeline/meshes/suzanne.obj";
+    const std::string suzanne_path = SFML_GRAPHICS_ASSET_DIR "/meshes/suzanne.obj";
     MeshRenderablePtr suzanne = std::make_shared<MeshRenderable>(flatShader2, suzanne_path);
     suzanne->setGlobalTransform(getTranslationMatrix(5,0,0));
     // Add suzanne to the viewer
     viewer.addRenderable(suzanne);
 
     // Create cat
-    const std::string cat_path = "../../sfmlGraphicsPipeline/meshes/cat.obj";
+    const std::string cat_path = SFML_GRAPHICS_ASSET_DIR "/meshes/cat.obj";
     MeshRenderablePtr cat = std::make_shared<MeshRenderable>(flatShader2, cat_path);
     //cat->setGlobalTransform(getTranslationMatrix(0.0f,0.0f,5.0f)*getRotationMatrix(glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f)));
     cat->setGlobalTransform(glm::mat4(1.0));
@@ -60,12 +60,12 @@ void initialize_scene( Viewer& viewer )
     
     // Create a simple texture shader program
     ShaderProgramPtr simpleTexShader = std::make_shared<ShaderProgram>(
-        "../../sfmlGraphicsPipeline/shaders/simpleTextureVertex.glsl",
-        "../../sfmlGraphicsPipeline/shaders/simpleTextureFragment.glsl");
+        SFML_GRAPHICS_ASSET_DIR "/shaders/simpleTextureVertex.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/simpleTextureFragment.glsl");
     viewer.addShaderProgram( simpleTexShader );
 
     // Create bob
-    const std::string bob_path = "../../sfmlGraphicsPipeline/meshes/sexyjoy/head.obj";
+    const std::string bob_path = SFML_GRAPHICS_ASSET_DIR "/meshes/sexyjoy/head.obj";
     TexturedMeshRenderablePtr bob = std::make_shared<TexturedMeshRenderable>(simpleTexShader, bob_path);
     bob->setGlobalTransform(getTranslationMatrix(5, 0, 0));
 

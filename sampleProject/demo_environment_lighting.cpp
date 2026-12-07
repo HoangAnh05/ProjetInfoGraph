@@ -13,26 +13,26 @@ void initialize_scene( Viewer& viewer )
 {
     //Position the camera
     viewer.getCamera().setViewMatrix( glm::lookAt( glm::vec3(1, 2, 2 ), glm::vec3(1,1, 1), glm::vec3( 0, 1, 0 ) ) );
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
-    ShaderProgramPtr cubeMapShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/cubeMapVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/cubeMapFragment.glsl");
-    ShaderProgramPtr envmapShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/envmapVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/envmapFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
+    ShaderProgramPtr cubeMapShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/cubeMapVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/cubeMapFragment.glsl");
+    ShaderProgramPtr envmapShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/envmapVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/envmapFragment.glsl");
     viewer.addShaderProgram(flatShader);
     viewer.addShaderProgram(cubeMapShader);
     viewer.addShaderProgram(envmapShader);
     
-    std::string skybox_dir = "../../sfmlGraphicsPipeline/textures/skybox";
+    std::string skybox_dir = SFML_GRAPHICS_ASSET_DIR "/textures/skybox";
     auto cubemap = std::make_shared<CubeMapRenderable>(cubeMapShader, skybox_dir);
     viewer.addRenderable(cubemap);
 
     // Blur the environnment -> a hack to increase the material roughness -> more glossy specular reflections
 
-    std::string diffuse_skybox_dir = "../../sfmlGraphicsPipeline/textures/skybox/diffuse";
-    std::string specular_skybox_dir = "../../sfmlGraphicsPipeline/textures/skybox/glossy";
-    std::string bunny_obj_path = "../../sfmlGraphicsPipeline/meshes/bunny.obj";
-    std::string bunny_texture_path = "../../sfmlGraphicsPipeline/textures/bunny_texture.png";
+    std::string diffuse_skybox_dir = SFML_GRAPHICS_ASSET_DIR "/textures/skybox/diffuse";
+    std::string specular_skybox_dir = SFML_GRAPHICS_ASSET_DIR "/textures/skybox/glossy";
+    std::string bunny_obj_path = SFML_GRAPHICS_ASSET_DIR "/meshes/bunny.obj";
+    std::string bunny_texture_path = SFML_GRAPHICS_ASSET_DIR "/textures/bunny_texture.png";
     
     // One can try multiple material with different diffuse and specular color
     auto mat = std::make_shared<Material>(glm::vec3(0), glm::vec3(1), glm::vec3(1), 100.0f);

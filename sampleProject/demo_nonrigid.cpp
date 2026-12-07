@@ -11,18 +11,18 @@ void initialize_scene( Viewer& viewer )
 {
     //Position the camera
     viewer.getCamera().setViewMatrix( glm::lookAt( glm::vec3(1, 2, 2 ), glm::vec3(1,1, 1), glm::vec3( 0, 1, 0 ) ) );
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
-    ShaderProgramPtr nonRigidShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/nonRigidVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/nonRigidFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
+    ShaderProgramPtr nonRigidShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/nonRigidVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/nonRigidFragment.glsl");
     viewer.addShaderProgram(flatShader);
     viewer.addShaderProgram(nonRigidShader);
     
     auto frame = std::make_shared<FrameRenderable>(flatShader);
     viewer.addRenderable(frame);
 
-    std::string fish_mesh_path = "../../sfmlGraphicsPipeline/meshes/fish.obj";
-    std::string fish_texture_path = "../../sfmlGraphicsPipeline/textures/fish_texture.png";
+    std::string fish_mesh_path = SFML_GRAPHICS_ASSET_DIR "/meshes/fish.obj";
+    std::string fish_texture_path = SFML_GRAPHICS_ASSET_DIR "/textures/fish_texture.png";
     auto fish = std::make_shared<TexturedMeshRenderable>(nonRigidShader, fish_mesh_path, fish_texture_path);
     viewer.addRenderable(fish);
 }

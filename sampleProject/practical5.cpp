@@ -27,8 +27,8 @@ void collisions(Viewer& viewer, DynamicSystemPtr& system, DynamicSystemRenderabl
 void initialize_scene( Viewer& viewer )
 {
     //Set up a shader and add a 3D frame.
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl", 
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
     viewer.addShaderProgram( flatShader );
     FrameRenderablePtr frame = std::make_shared<FrameRenderable>(flatShader);
     viewer.addRenderable(frame);
@@ -79,8 +79,8 @@ int main()
 void particles(Viewer& viewer, DynamicSystemPtr& system, DynamicSystemRenderablePtr &systemRenderable)
 {
     //Initialize a shader for the following renderables
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
     viewer.addShaderProgram( flatShader );
 
     //We diminish the time step to be able to see what happens before particles go too far
@@ -127,10 +127,10 @@ void particles(Viewer& viewer, DynamicSystemPtr& system, DynamicSystemRenderable
 void springs(Viewer& viewer, DynamicSystemPtr& system, DynamicSystemRenderablePtr &systemRenderable)
 {
     //Initialize a shader for the following renderables
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
-    ShaderProgramPtr instancedShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/instancedVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/instancedFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
+    ShaderProgramPtr instancedShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/instancedVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/instancedFragment.glsl");
     viewer.addShaderProgram( flatShader );
     viewer.addShaderProgram( instancedShader );
 
@@ -225,8 +225,8 @@ void springs(Viewer& viewer, DynamicSystemPtr& system, DynamicSystemRenderablePt
 void collisions(Viewer& viewer, DynamicSystemPtr& system, DynamicSystemRenderablePtr &systemRenderable)
 {
     //Initialize a shader for the following renderables
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
     viewer.addShaderProgram( flatShader );
 
     //Activate collision detection
@@ -302,8 +302,8 @@ void playPool(Viewer& viewer, DynamicSystemPtr& system, DynamicSystemRenderableP
 {
     viewer.getCamera().setBehavior(Camera::CAMERA_BEHAVIOR::ARCBALL_BEHAVIOR);
     //Initialize a shader for the following renderables
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
     viewer.addShaderProgram( flatShader );
 
     //Initialize two particles with position, velocity, mass and radius and add it to the system

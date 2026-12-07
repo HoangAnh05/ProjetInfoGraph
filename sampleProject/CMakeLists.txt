@@ -25,6 +25,7 @@ endif()
 
 #SFML GRAPHICS PIPELINE
 include("../sfmlGraphicsPipeline/cmake/GraphicsDependencies.cmake")
+get_filename_component(SFML_GRAPHICS_ASSET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../sfmlGraphicsPipeline" ABSOLUTE)
 
 set(SFML_GRAPHICS_PIPELINE_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/../sfmlGraphicsPipeline/include/" CACHE PATH "sfml graphics pipeline")
 include_directories(${SFML_GRAPHICS_PIPELINE_INCLUDE_DIRS})
@@ -45,6 +46,7 @@ foreach( SOURCE_PATH IN LISTS SOURCE_PATHS)
     file(RELATIVE_PATH SOURCE_NAME ${CMAKE_CURRENT_SOURCE_DIR} ${SOURCE_PATH})
     get_filename_component(EXECUTABLE_NAME ${SOURCE_NAME} NAME_WE)
     add_executable(${EXECUTABLE_NAME} ${SOURCE_NAME})
+    target_compile_definitions(${EXECUTABLE_NAME} PRIVATE SFML_GRAPHICS_ASSET_DIR="${SFML_GRAPHICS_ASSET_DIR}")
     target_link_libraries(${EXECUTABLE_NAME} "${SFML_GRAPHICS_PIPELINE_LIBRARIES}" sfml-graphics GLEW::GLEW ${OPENGL_LIBRARIES})
     if(UNIX)
         target_link_libraries(${EXECUTABLE_NAME} m)

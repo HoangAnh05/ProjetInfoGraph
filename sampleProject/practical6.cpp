@@ -14,13 +14,13 @@
 void initialize_scene( Viewer& viewer )
 {
     //Default shader
-    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  "../../sfmlGraphicsPipeline/shaders/flatVertex.glsl",
-                                                                    "../../sfmlGraphicsPipeline/shaders/flatFragment.glsl");
+    ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(  SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
     viewer.addShaderProgram( flatShader );
 
     //Define a shader that encode an illumination model
-    ShaderProgramPtr phongShader = std::make_shared<ShaderProgram>( "../../sfmlGraphicsPipeline/shaders/phongVertex.glsl", 
-                                                                    "../../sfmlGraphicsPipeline/shaders/phongFragment.glsl");
+    ShaderProgramPtr phongShader = std::make_shared<ShaderProgram>( SFML_GRAPHICS_ASSET_DIR "/shaders/phongVertex.glsl",
+                                                                    SFML_GRAPHICS_ASSET_DIR "/shaders/phongFragment.glsl");
     viewer.addShaderProgram( phongShader );
 
     //Add a 3D frame to the viewer
@@ -113,7 +113,7 @@ void initialize_scene( Viewer& viewer )
     viewer.addRenderable( ground );
     
     //Lighted Mesh 1
-    std::string suzanne_path = "./../../sfmlGraphicsPipeline/meshes/suzanne.obj";
+    std::string suzanne_path = SFML_GRAPHICS_ASSET_DIR "/meshes/suzanne.obj";
     MaterialPtr bronze = Material::Bronze();
     LightedMeshRenderablePtr suzanne1 = std::make_shared<LightedMeshRenderable>(phongShader, suzanne_path, bronze);
     globalTransformation = glm::translate( glm::mat4(1.0), glm::vec3(-2.0,0.0,0.0) );

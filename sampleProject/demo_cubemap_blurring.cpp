@@ -30,9 +30,9 @@ int main()
     glewInit();
 
     // Input directory, must exist
-    std::string skybox_dir = "../../sfmlGraphicsPipeline/textures/skybox";
+    std::string skybox_dir = SFML_GRAPHICS_ASSET_DIR "/textures/skybox";
     // Output directory, must exist
-    std::string skybox_blurred_dir = "../../sfmlGraphicsPipeline/textures/skybox/diffuse";
+    std::string skybox_blurred_dir = SFML_GRAPHICS_ASSET_DIR "/textures/skybox/diffuse";
     // The height (and width) of each output cubemap face images 
     unsigned int csize = 256u;
     // The gaussian kernel size (sigma = (ksize + 1) / 6)
@@ -41,7 +41,7 @@ int main()
 
     cmutils::blur_cubemap_directory(skybox_dir, skybox_blurred_dir, csize, ksize);
 
-    skybox_blurred_dir = "../../sfmlGraphicsPipeline/textures/skybox/glossy";
+    skybox_blurred_dir = SFML_GRAPHICS_ASSET_DIR "/textures/skybox/glossy";
     csize = 512u;
     ksize = 100u;
 

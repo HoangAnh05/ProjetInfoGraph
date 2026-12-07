@@ -18,15 +18,15 @@ int main( int argc, char* argv[] )
 	// Stage 2: Load resources like shaders, meshes... and make them part of the virtual scene
 	// ...
 
-	std::string vShader = "./../../sfmlGraphicsPipeline/shaders/defaultVertex.glsl";
+	std::string vShader = SFML_GRAPHICS_ASSET_DIR "/shaders/defaultVertex.glsl";
 	// Path to the fragment shader glsl code
-	std::string fShader = "./../../sfmlGraphicsPipeline/shaders/defaultFragment.glsl";
+	std::string fShader = SFML_GRAPHICS_ASSET_DIR "/shaders/defaultFragment.glsl";
 	// Compile and link the shaders into a program
 	ShaderProgramPtr defaultShader = std::make_shared<ShaderProgram>(vShader, fShader);
 
-	std::string vShader1 = "./../../sfmlGraphicsPipeline/shaders/flatVertex.glsl";
+	std::string vShader1 = SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl";
 	// Path to the fragment shader glsl code
-	std::string fShader1 = "./../../sfmlGraphicsPipeline/shaders/flatFragment.glsl";
+	std::string fShader1 = SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl";
 	// Compile and link the shaders into a program
 	ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(vShader1, fShader1);
 	// Add the shader program to the Viewer
