@@ -1,0 +1,14 @@
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/demo_cubemap_blurring.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/demo_environment_lighting.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/demo_moving_lights.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/demo_nonrigid.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/practical1.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/practical2.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/practical3.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/practical4.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/practical5.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/practical6.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/practical7.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/testing.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/edit_cache.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sampleProject/build/CMakeFiles/rebuild_cache.dir

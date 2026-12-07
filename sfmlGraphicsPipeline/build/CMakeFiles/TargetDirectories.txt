@@ -1,0 +1,3 @@
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sfmlGraphicsPipeline/build/CMakeFiles/SFML_GRAPHICS_PIPELINE.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sfmlGraphicsPipeline/build/CMakeFiles/edit_cache.dir
+/home/anh/Documents/INFO4a/TP_infographic/Squelette_TP_2026/sfmlGraphicsPipeline/build/CMakeFiles/rebuild_cache.dir
