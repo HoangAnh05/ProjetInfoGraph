@@ -34,7 +34,15 @@ TexturedMeshRenderable::TexturedMeshRenderable(
     MeshRenderable(program, mesh_filename), // Should initialize m_tcoords trought read_obj...
     m_tBuffer(0), m_texId(0), m_wrap_option(0), m_filter_option(0)
 {
-    m_image.loadFromFile(texture_filename);
+    const std::string & texture_path = texture_filename.empty() ? m_diffuseTexturePath : texture_filename;
+    if (texture_path.empty())
+    {
+        LOG(warning, "No diffuse texture found for " << mesh_filename);
+    }
+    else
+    {
+        m_image.loadFromFile(texture_path);
+    }
     if (m_tcoords.size() != m_positions.size()){
         m_tcoords.resize(m_positions.size(), glm::vec2(0.0));
     }

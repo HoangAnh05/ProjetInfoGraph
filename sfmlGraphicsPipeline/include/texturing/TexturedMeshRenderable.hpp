@@ -12,9 +12,10 @@ class TexturedMeshRenderable : public MeshRenderable
     public:
         ~TexturedMeshRenderable();
             
+        // With no texture override, use the first diffuse map assigned in the OBJ materials.
         TexturedMeshRenderable(ShaderProgramPtr program,
                                       const std::string & mesh_filename,
-                                      const std::string & texture_filename);
+                                      const std::string & texture_filename = {});
         
         TexturedMeshRenderable(ShaderProgramPtr shaderProgram,
                                       const std::vector< glm::vec3 > & positions,

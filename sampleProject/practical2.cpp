@@ -66,8 +66,7 @@ void initialize_scene( Viewer& viewer )
 
     // Create bob
     const std::string bob_path = "../../sfmlGraphicsPipeline/meshes/sexyjoy/head.obj";
-    const std::string bob_tex_path = "../../sfmlGraphicsPipeline/meshes/Scaniverse 2026-11-30 111103/Scaniverse_2026_11_30_111103.jpg";
-    TexturedMeshRenderablePtr bob = std::make_shared<TexturedMeshRenderable>(simpleTexShader, bob_path, bob_tex_path);
+    TexturedMeshRenderablePtr bob = std::make_shared<TexturedMeshRenderable>(simpleTexShader, bob_path);
     bob->setGlobalTransform(getTranslationMatrix(5, 0, 0));
 
     

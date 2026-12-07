@@ -8,14 +8,22 @@ bool read_obj(const std::string& filename,
         std::vector<glm::vec3>& positions,
         std::vector<unsigned int>& triangles,
         std::vector<glm::vec3>& normals,
-        std::vector<glm::vec2>& texcoords
+        std::vector<glm::vec2>& texcoords,
+        std::string* diffuse_texture_path
         )
 {
+    if (diffuse_texture_path)
+    {
+        diffuse_texture_path->clear();
+    }
+
+    const auto separator = filename.find_last_of("/\\");
+    const std::string directory = separator == std::string::npos ? "" : filename.substr(0, separator + 1);
     std::vector<tinyobj::shape_t> shapes;
     std::vector<tinyobj::material_t> materials;
     std::string err;
 
-    bool ret = tinyobj::LoadObj(shapes, materials, err, filename.c_str());
+    bool ret = tinyobj::LoadObj(shapes, materials, err, filename.c_str(), directory.c_str());
 
     if (!err.empty()) 
     {
@@ -34,6 +42,18 @@ bool read_obj(const std::string& filename,
 
     for (size_t i = 0; i < shapes.size(); i++) 
     {
+        if (diffuse_texture_path && diffuse_texture_path->empty())
+        {
+            for (int material_id : shapes[i].mesh.material_ids)
+            {
+                if (material_id >= 0 && !materials[material_id].diffuse_texname.empty())
+                {
+                    *diffuse_texture_path = directory + materials[material_id].diffuse_texname;
+                    break;
+                }
+            }
+        }
+
         assert((shapes[i].mesh.indices.size() % 3) == 0);
         for (size_t f = 0; f < shapes[i].mesh.indices.size(); f++) 
         {

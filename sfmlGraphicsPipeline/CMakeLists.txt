@@ -1,16 +1,8 @@
-if( ${CMAKE_BINARY_DIR} STREQUAL ${CMAKE_SOURCE_DIR}/build )
-else()
-	message( FATAL_ERROR "Dear student, you just tried to launch"
-	" cmake in another directory than build/. We encourage you to"
-	" be more careful in the future and NEVER DO THAT AGAIN. Now "
-	"the build system will stop, and you will remove " 
-	"../CMakeCache.txt and ../CMakefiles/.\n--Your 3D Computer Graphics teachers.")
-endif()
-
-#==========================================
-#Project options
-#==========================================
 cmake_minimum_required(VERSION 3.5)
+
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_CURRENT_BINARY_DIR)
+    message(FATAL_ERROR "Configure CMake in a separate build directory.")
+endif()
 
 #==========================================
 #Project name
@@ -24,7 +16,7 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++0x -fopenmp")
 set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -DDEBUG")
 
 #==========================================
-#Libraries path : glm, sfml, glew, opengl, freetype
+#Dependencies
 #==========================================
 
 #ITSELF
@@ -34,28 +26,11 @@ include_directories(include)
 set(GLM_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/extlib/glm-0.9.7.1" CACHE PATH "glm")
 include_directories(${GLM_INCLUDE_DIRS})
 
-#GLEW Libraries
-set(GLEW_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/extlib/glew-1.13.0/include" CACHE PATH "glew")
-include_directories(${GLEW_INCLUDE_DIRS})
-
-#SFML Libraries
-if(UNIX)
-    set(SFML_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/extlib/SFML-2.6.2/include" CACHE PATH "sfml")
-else()
-    set(SFML_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/extlib/SFML-2.6.2/include" CACHE PATH "sfml")
-endif()
-
-include_directories(${SFML_INCLUDE_DIRS})
-
-#FREETYPE Libraries
-set(FREETYPE_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/extlib/freetype-2.5.5/include" CACHE PATH "freetype")
-include_directories(${FREETYPE_INCLUDE_DIRS})
-
 #TINYOBJLOADER Libraries
 set(TINYOBJLOADER_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/extlib/tinyobjloader/" CACHE PATH "tinyobjloader")
 include_directories(${TINYOBJLOADER_INCLUDE_DIRS})
 
-find_package(OpenGL REQUIRED)
+include("cmake/GraphicsDependencies.cmake")
 
 #==============================================
 #Project sources : src, include, shader, exe
@@ -82,6 +57,7 @@ file(
 #Project library 
 #==============================================
 add_library(SFML_GRAPHICS_PIPELINE ${HEADER_FILES} ${SOURCE_FILES} ${SHADER_FILES})
+target_link_libraries(SFML_GRAPHICS_PIPELINE PUBLIC sfml-graphics GLEW::GLEW ${OPENGL_LIBRARIES})
 
 # Uncomment to compile in debug mode
 # so you can have access to glcheck(...) macro

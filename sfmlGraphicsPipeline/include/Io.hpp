@@ -21,6 +21,8 @@
  * @param indices The vertex indices of faces.
  * @param normals The vertex normals.
  * @param texcoords The vertex texture coordinates.
+ * @param diffuse_texture_path Optional path to the first diffuse map used by the mesh.
+ *        The material library and diffuse map are resolved from the OBJ directory.
  * @return False if import failed, true otherwise.
  */
 bool read_obj(
@@ -28,7 +30,8 @@ bool read_obj(
         std::vector<glm::vec3>& positions, 
         std::vector<unsigned int>& indices,
         std::vector<glm::vec3>& normals,
-        std::vector<glm::vec2>& texcoords
+        std::vector<glm::vec2>& texcoords,
+        std::string* diffuse_texture_path = nullptr
         );
 
 #endif //IO_HPP

@@ -44,6 +44,7 @@ class MeshRenderable : public KeyframedHierarchicalRenderable
         std::vector< unsigned int > m_indices;
         bool m_indexed;
         std::vector< glm::vec2 > m_tcoords;
+        std::string m_diffuseTexturePath;
         
         unsigned int m_pBuffer;
         unsigned int m_cBuffer;
