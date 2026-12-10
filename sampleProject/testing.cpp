@@ -156,9 +156,15 @@ void addArmTentacle(
                                     forearmRotation,
                                     glm::vec3(1.0f)),
             t);
-        }
+    }
 
-    
+    upperArm->addGlobalTransformKeyframe(
+        GeometricTransformation(attachPos, upperArmOrientation, glm::vec3(1.0f)), 5.0f);
+    forearm->addGlobalTransformKeyframe(
+        GeometricTransformation(glm::vec3(0.0f, 0.0f, segmentLength),
+                                glm::quat(),
+                                glm::vec3(1.0f)),
+        5.0f);
 
     HierarchicalRenderable::addChild(parentBody, upperArm);
     HierarchicalRenderable::addChild(upperArm, forearm);
@@ -200,14 +206,19 @@ void initialize_scene( Viewer& viewer )
 
     // Create bob
     const std::string bob_path = SFML_GRAPHICS_ASSET_DIR "/meshes/sexyjoy/head.obj";
-    TexturedMeshRenderablePtr bob = std::make_shared<TexturedMeshRenderable>(simpleTexShader, bob_path);
+    const std::string bob_texture_path = SFML_GRAPHICS_ASSET_DIR "/meshes/sexyjoy/head.jpg";
+ 
+    MaterialPtr bobMaterial = Material::Pearl();
+    bobMaterial->setAmbient(glm::vec3(2.0f));
+    TexturedLightedMeshRenderablePtr bob = std::make_shared<TexturedLightedMeshRenderable>(
+        texturedLightShader, bob_path, bobMaterial, bob_texture_path);
     const glm::vec3 bobPosition(5.0f, 0.0f, 0.0f);
     bob->setGlobalTransform(getTranslationMatrix(bobPosition));
     addFloatingAnimation(bob, bobPosition);
 
     const glm::vec3 bobLightColor(1.0f, 0.2f, 0.55f);
     PointLightPtr bobLight = std::make_shared<PointLight>(
-        bobPosition, glm::vec3(0.03f, 0.0f, 0.02f), bobLightColor, bobLightColor,
+        glm::vec3(5.0f, 2.0f, 0.0f), glm::vec3(0.35f), bobLightColor, bobLightColor,
         1.0f, 0.08f, 0.02f);
     addFloatingAnimation(bobLight, bobPosition);
     viewer.addPointLight(bobLight);
@@ -220,7 +231,10 @@ void initialize_scene( Viewer& viewer )
     // Use a lighting shader so SexyJoy's point light illuminates Ryan.
     const std::string ryan_path = SFML_GRAPHICS_ASSET_DIR "/meshes/ryan/ryan.obj";
     const std::string ryan_texture_path = SFML_GRAPHICS_ASSET_DIR "/meshes/ryan/Scaniverse_2026_11_30_112047.jpg";
-    TexturedMeshRenderablePtr ryan = std::make_shared<TexturedMeshRenderable>(simpleTexShader, ryan_path, ryan_texture_path);
+    MaterialPtr ryanMaterial = Material::Pearl();
+    ryanMaterial->setAmbient(glm::vec3(4.0f));
+    TexturedLightedMeshRenderablePtr ryan = std::make_shared<TexturedLightedMeshRenderable>(
+        texturedLightShader, ryan_path, ryanMaterial, ryan_texture_path);
 
 
     // Normalize Ryan's mesh in local space so the animated tentacles stay at scene scale.
