@@ -4,7 +4,10 @@
 #include <MeshRenderable.hpp>
 #include <FrameRenderable.hpp>
 #include <HierarchicalRenderable.hpp>
+#include <lighting/Light.hpp>
+#include <lighting/Material.hpp>
 #include <texturing/TexturedMeshRenderable.hpp>
+#include <texturing/TexturedLightedMeshRenderable.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <cmath>
 
@@ -90,6 +93,77 @@ void addTentacles(
     }
 }
 
+void addArmTentacle(
+    const HierarchicalRenderablePtr& parentBody,
+    const ShaderProgramPtr& shader,
+    const glm::vec3& baseCenter
+    )
+{
+    const float theta = 0.0f;
+    const float attachRadius = 0.85f;
+    const float segmentLength = 1.2f;
+    const float upperArmRadius = 0.24f;
+    const float forearmRadius = 0.19f;
+
+    const glm::vec3 attachPos(
+        baseCenter.x + attachRadius * std::cos(theta),
+        baseCenter.y,
+        baseCenter.z + attachRadius * std::sin(theta)
+    );
+
+    // Points cylinder downward (-Y), with local +X facing forward (-Z) and local +Y facing right (+X)
+    const glm::quat qDown = glm::angleAxis(float(M_PI) * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
+    const glm::quat upperArmOrientation =
+        glm::angleAxis(float(M_PI) * 0.5f - theta, glm::vec3(0.0f, 1.0f, 0.0f)) * qDown;
+
+    CylinderMeshRenderablePtr upperArm =
+        std::make_shared<CylinderMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
+    upperArm->setLocalTransform(getScaleMatrix(upperArmRadius, upperArmRadius, segmentLength / 5.0f));
+
+    CylinderMeshRenderablePtr forearm =
+        std::make_shared<CylinderMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
+    forearm->setLocalTransform(getScaleMatrix(forearmRadius, forearmRadius, segmentLength / 5.0f));
+    
+    const unsigned int halfFrames = 4u;
+    const unsigned int totalFrames = halfFrames * 2u; // 8 frames total (4 up, 4 down)
+    const float totalDuration = 1.0f;                 // 0.5s up, 0.5s down
+    const float targetAngle = float(M_PI) * 0.5f;     // 90 degrees
+
+    for (unsigned int k = 0u; k <= totalFrames; ++k) {
+        const float t = totalDuration * float(k) / float(totalFrames);
+
+        // Goes 0.0 -> 1.0 during the first 4 frames, then 1.0 -> 0.0 during the next 4 frames
+        const float progress = (k <= halfFrames)
+            ? float(k) / float(halfFrames)
+            : float(totalFrames - k) / float(halfFrames);
+
+        const glm::quat upperArmRotation =
+            upperArmOrientation * glm::angleAxis(targetAngle * progress, glm::vec3(-1.0f, 0.0f, 0.0f));
+
+        upperArm->addGlobalTransformKeyframe(
+            GeometricTransformation(attachPos, upperArmRotation, glm::vec3(1.0f)), t);
+
+        // Full 360-degree spin over the entire loop (0 -> 2*PI)
+        const float spinAngle = 2.0f * float(M_PI) * float(k) / float(totalFrames);
+
+        // Use glm::vec3(1.0f, 0.0f, 0.0f) or (0.0f, 1.0f, 0.0f) for a windmill elbow spin,
+        // or glm::vec3(0.0f, 0.0f, 1.0f) to twist the forearm around its own axis
+        const glm::quat forearmRotation =
+            glm::angleAxis(spinAngle, glm::vec3(1.0f, 0.0f, 0.0f));
+
+        forearm->addGlobalTransformKeyframe(
+            GeometricTransformation(glm::vec3(0.0f, 0.0f, segmentLength),
+                                    forearmRotation,
+                                    glm::vec3(1.0f)),
+            t);
+        }
+
+    
+
+    HierarchicalRenderable::addChild(parentBody, upperArm);
+    HierarchicalRenderable::addChild(upperArm, forearm);
+}
+
 void initialize_scene( Viewer& viewer )
 {
     viewer.getCamera().setViewMatrix(glm::lookAt(
@@ -103,10 +177,10 @@ void initialize_scene( Viewer& viewer )
     // Add the shader2 program to the viewer
     viewer.addShaderProgram( flatShader2 );
 
-    // Create a shader program
+    // Create a shader program for SexyJoy, the tentacles with be pink
 	ShaderProgramPtr flatShader = std::make_shared<ShaderProgram>(
-        SFML_GRAPHICS_ASSET_DIR "/shaders/flatVertex.glsl",
-        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
+        SFML_GRAPHICS_ASSET_DIR "/shaders/bobPinkVertex.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment2.glsl");
 
     // Add the shader program to the viewer
     viewer.addShaderProgram( flatShader );
@@ -119,19 +193,35 @@ void initialize_scene( Viewer& viewer )
         SFML_GRAPHICS_ASSET_DIR "/shaders/simpleTextureFragment.glsl");
     viewer.addShaderProgram( simpleTexShader );
 
+    ShaderProgramPtr texturedLightShader = std::make_shared<ShaderProgram>(
+        SFML_GRAPHICS_ASSET_DIR "/shaders/textureVertex.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/textureFragment.glsl");
+    viewer.addShaderProgram(texturedLightShader);
+
     // Create bob
     const std::string bob_path = SFML_GRAPHICS_ASSET_DIR "/meshes/sexyjoy/head.obj";
     TexturedMeshRenderablePtr bob = std::make_shared<TexturedMeshRenderable>(simpleTexShader, bob_path);
     const glm::vec3 bobPosition(5.0f, 0.0f, 0.0f);
     bob->setGlobalTransform(getTranslationMatrix(bobPosition));
     addFloatingAnimation(bob, bobPosition);
-    addTentacles(bob, flatShader2, glm::vec3(-0.36f, 1.35f, 0.24f), loopDuration, numKeyframes, jellyfishTentacles);
+
+    const glm::vec3 bobLightColor(1.0f, 0.2f, 0.55f);
+    PointLightPtr bobLight = std::make_shared<PointLight>(
+        bobPosition, glm::vec3(0.03f, 0.0f, 0.02f), bobLightColor, bobLightColor,
+        1.0f, 0.08f, 0.02f);
+    addFloatingAnimation(bobLight, bobPosition);
+    viewer.addPointLight(bobLight);
+
+    const glm::vec3 bobTentacleBase(-0.36f, 1.35f, 0.24f);
+    addTentacles(bob, flatShader, bobTentacleBase, loopDuration, numKeyframes, jellyfishTentacles);
 
     viewer.addRenderable(bob);
 
-    // Create Ryan using the same texture shader as Bob.
+    // Use a lighting shader so SexyJoy's point light illuminates Ryan.
     const std::string ryan_path = SFML_GRAPHICS_ASSET_DIR "/meshes/ryan/ryan.obj";
-    TexturedMeshRenderablePtr ryan = std::make_shared<TexturedMeshRenderable>(simpleTexShader, ryan_path);
+    const std::string ryan_texture_path = SFML_GRAPHICS_ASSET_DIR "/meshes/ryan/Scaniverse_2026_11_30_112047.jpg";
+    TexturedMeshRenderablePtr ryan = std::make_shared<TexturedMeshRenderable>(simpleTexShader, ryan_path, ryan_texture_path);
+
 
     // Normalize Ryan's mesh in local space so the animated tentacles stay at scene scale.
     const float ryanScale = 13.8f;
@@ -143,8 +233,10 @@ void initialize_scene( Viewer& viewer )
     const glm::vec3 ryanPosition(-1.0f, 0.0f, 0.0f);
     ryan->setGlobalTransform(getTranslationMatrix(ryanPosition));
     addFloatingAnimation(ryan, ryanPosition);
-    addTentacles(ryan, flatShader2, glm::vec3(0.01f, 1.77f, 0.58f), loopDuration, numKeyframes,
+    const glm::vec3 ryanTentacleBase(0.01f, 1.77f, 0.58f);
+    addTentacles(ryan, flatShader2, ryanTentacleBase, loopDuration, numKeyframes,
                  jellyfishTentacles, tentacleJoints, tentacleSegmentLength, 0.78f);
+    addArmTentacle(ryan, flatShader2, ryanTentacleBase);
     viewer.addRenderable(ryan);
 
     viewer.startAnimation();
