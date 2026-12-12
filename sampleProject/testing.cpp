@@ -4,6 +4,7 @@
 #include <MeshRenderable.hpp>
 #include <FrameRenderable.hpp>
 #include <HierarchicalRenderable.hpp>
+#include <SphereMeshRenderable.hpp>
 #include <lighting/Light.hpp>
 #include <lighting/Material.hpp>
 #include <texturing/TexturedMeshRenderable.hpp>
@@ -194,6 +195,70 @@ void addArmTentacle(
     HierarchicalRenderable::addChild(upperArm, forearm);
 }
 
+void addBobArm(
+    const HierarchicalRenderablePtr& parentBody,
+    const ShaderProgramPtr& shader,
+    const glm::vec3& baseCenter)
+{
+    constexpr float armScale = 1.5f;
+    const float upperArmLength = 0.8f * armScale;
+    const float forearmLength = 0.75f * armScale;
+    const glm::vec3 attachPos = baseCenter + glm::vec3(0.55f, 0.0f, 0.0f);
+    const glm::quat qDown = glm::angleAxis(float(M_PI) * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
+
+    CylinderMeshRenderablePtr upperArm =
+        std::make_shared<CylinderMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
+    upperArm->setLocalTransform(getScaleMatrix(0.19f * armScale, 0.19f * armScale, upperArmLength / 5.0f));
+
+    CylinderMeshRenderablePtr forearm =
+        std::make_shared<CylinderMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
+    forearm->setLocalTransform(getScaleMatrix(0.15f * armScale, 0.15f * armScale, forearmLength / 5.0f));
+
+    SphereMeshRenderablePtr hand =
+        std::make_shared<SphereMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderSlices, cylinderVertexNormals);
+    hand->setLocalTransform(getScaleMatrix(0.2f * armScale, 0.16f * armScale, 0.24f * armScale));
+
+    CylinderMeshRenderablePtr indexFinger =
+        std::make_shared<CylinderMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
+    indexFinger->setLocalTransform(getScaleMatrix(0.06f * armScale, 0.06f * armScale, 0.42f * armScale / 5.0f));
+
+    const auto addPose = [&](float time, float upperLift, float forearmFold) {
+        const glm::quat upperRotation =
+            qDown * glm::angleAxis(-upperLift, glm::vec3(1.0f, 0.0f, 0.0f));
+        const glm::quat forearmRotation =
+            glm::angleAxis(forearmFold, glm::vec3(1.0f, 0.0f, 0.0f));
+
+        upperArm->addGlobalTransformKeyframe(
+            GeometricTransformation(attachPos, upperRotation, glm::vec3(1.0f)), time);
+        forearm->addGlobalTransformKeyframe(
+            GeometricTransformation(glm::vec3(0.0f, 0.0f, upperArmLength),
+                                    forearmRotation, glm::vec3(1.0f)), time);
+        hand->addGlobalTransformKeyframe(
+            GeometricTransformation(glm::vec3(0.0f, 0.0f, forearmLength),
+                                    glm::quat(), glm::vec3(1.0f)), time);
+        indexFinger->addGlobalTransformKeyframe(
+            GeometricTransformation(glm::vec3(0.0f, 0.0f, 0.12f * armScale),
+                                    glm::quat(), glm::vec3(1.0f)), time);
+    };
+
+    const float chinUpperLift = 2.4f;
+    const float chinForearmFold =   -float(M_PI) + chinUpperLift; ;
+    const float pointingUpperLift = float(M_PI) * 0.5f;
+
+    addPose(0.0f, 0.0f, 0.0f);
+    addPose(8.5f, 0.0f, 0.0f);
+    addPose(10.0f, chinUpperLift, chinForearmFold);
+    addPose(16.0f, chinUpperLift, chinForearmFold);
+    addPose(18.0f, pointingUpperLift, 0.0f);
+    addPose(30.0f, pointingUpperLift, float(M_PI) * 0.2f);
+    addPose(31.0f, pointingUpperLift, float(M_PI) * 0.3f);
+
+    HierarchicalRenderable::addChild(parentBody, upperArm);
+    HierarchicalRenderable::addChild(upperArm, forearm);
+    HierarchicalRenderable::addChild(forearm, hand);
+    HierarchicalRenderable::addChild(hand, indexFinger);
+}
+
 void initialize_scene( Viewer& viewer )
 {
     viewer.getCamera().setViewMatrix(glm::lookAt(
@@ -236,7 +301,7 @@ void initialize_scene( Viewer& viewer )
     bobMaterial->setAmbient(glm::vec3(2.0f));
     TexturedLightedMeshRenderablePtr bob = std::make_shared<TexturedLightedMeshRenderable>(
         texturedLightShader, bob_path, bobMaterial, bob_texture_path);
-    const glm::vec3 bobPosition(5.0f, 0.0f, 10.0f);
+    const glm::vec3 bobPosition(5.0f, 2.0f, 10.0f);
     bob->setGlobalTransform(getTranslationMatrix(bobPosition));
     //change the rotation of bob 
     addFloatingAnimation(bob, bobPosition, -float(M_PI) * 0.5f);
@@ -252,6 +317,7 @@ void initialize_scene( Viewer& viewer )
 
     const glm::vec3 bobTentacleBase(-0.36f, 1.35f, 0.24f);
     addTentacles(bob, flatShader, bobTentacleBase, loopDuration, numKeyframes, jellyfishTentacles);
+    addBobArm(bob, flatShader, bobTentacleBase);
 
     viewer.addRenderable(bob);
 
