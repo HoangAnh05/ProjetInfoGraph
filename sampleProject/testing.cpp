@@ -22,7 +22,10 @@ constexpr unsigned int jellyfishTentacles = 10u;
 constexpr unsigned int tentacleJoints = 5u;
 constexpr float tentacleSegmentLength = 0.7f;
 
-void addFloatingAnimation(const KeyframedHierarchicalRenderablePtr& body, const glm::vec3& bodyPosition)
+void addFloatingAnimation(
+    const KeyframedHierarchicalRenderablePtr& body,
+    const glm::vec3& bodyPosition,
+    float baseYaw = 0.0f)
 {
     // Bob and tilt over a four-second loop.
     for (unsigned int k = 0u; k <= numKeyframes; ++k) {
@@ -31,7 +34,8 @@ void addFloatingAnimation(const KeyframedHierarchicalRenderablePtr& body, const 
         glm::vec3 position = bodyPosition + glm::vec3(0.0f, 0.4f * std::sin(phase), 0.15f * std::cos(phase));
         glm::quat tilt = glm::angleAxis(0.08f * std::sin(phase), glm::vec3(0.0f, 0.0f, 1.0f))
                           * glm::angleAxis(0.06f * std::cos(phase), glm::vec3(1.0f, 0.0f, 0.0f));
-        body->addGlobalTransformKeyframe(GeometricTransformation(position, tilt, glm::vec3(1.0f)), t);
+        glm::quat rotation = glm::angleAxis(baseYaw, glm::vec3(0.0f, 1.0f, 0.0f)) * tilt;
+        body->addGlobalTransformKeyframe(GeometricTransformation(position, rotation, glm::vec3(1.0f)), t);
     }
 }
 } // namespace
@@ -48,27 +52,31 @@ void addTentacles(
     float attachRadius = 0.55f,
     bool indexed = false,
     unsigned int slices = 20u,
-    bool vertexNormals = true)
+    bool vertexNormals = true,
+    float parentScale = 1.0f)
 {
-    const float segmentScaleZ = segmentLength / 5.0f; // unit cylinder has height 5 along +Z
+    const glm::vec3 scaledBaseCenter = baseCenter * parentScale;
+    const float scaledAttachRadius = attachRadius * parentScale;
+    const float scaledSegmentLength = segmentLength * parentScale;
+    const float segmentScaleZ = scaledSegmentLength / 5.0f; // unit cylinder has height 5 along +Z
     const glm::quat qDown = glm::angleAxis(float(M_PI) * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
 
     for (unsigned int i = 0u; i < numTentacles; ++i) {
         float theta = float(M_PI) * (0.25f + 2.0f * float(i) / float(numTentacles));
         glm::vec3 attachPos(
-            baseCenter.x + attachRadius * std::cos(theta),
-            baseCenter.y,
-            baseCenter.z + attachRadius * std::sin(theta)
+            scaledBaseCenter.x + scaledAttachRadius * std::cos(theta),
+            scaledBaseCenter.y,
+            scaledBaseCenter.z + scaledAttachRadius * std::sin(theta)
         );
         glm::quat qOrient = glm::angleAxis(float(M_PI) * 0.5f - theta, glm::vec3(0.0f, 1.0f, 0.0f)) * qDown;
 
         HierarchicalRenderablePtr parent = parentBody;
         for (unsigned int j = 0u; j < numJoints; ++j) {
             CylinderMeshRenderablePtr joint = std::make_shared<CylinderMeshRenderable>(shader, indexed, slices, vertexNormals);
-            float radius = 0.15f - 0.025f * float(j);
+            float radius = (0.15f - 0.025f * float(j)) * parentScale;
             joint->setLocalTransform(getScaleMatrix(radius, radius, segmentScaleZ));
 
-            glm::vec3 jointPos = (j == 0u) ? attachPos : glm::vec3(0.0f, 0.0f, segmentLength);
+            glm::vec3 jointPos = (j == 0u) ? attachPos : glm::vec3(0.0f, 0.0f, scaledSegmentLength);
             glm::quat baseRot = (j == 0u) ? qOrient : glm::quat();
 
             // Traveling wave along the joints for a floating jellyfish motion
@@ -96,19 +104,21 @@ void addTentacles(
 void addArmTentacle(
     const HierarchicalRenderablePtr& parentBody,
     const ShaderProgramPtr& shader,
-    const glm::vec3& baseCenter
+    const glm::vec3& baseCenter,
+    float parentScale = 1.0f
     )
 {
     const float theta = 0.0f;
-    const float attachRadius = 0.85f;
-    const float segmentLength = 1.2f;
-    const float upperArmRadius = 0.24f;
-    const float forearmRadius = 0.19f;
+    const float attachRadius = 0.85f * parentScale;
+    const float segmentLength = 1.2f * parentScale;
+    const float upperArmRadius = 0.24f * parentScale;
+    const float forearmRadius = 0.19f * parentScale;
+    const glm::vec3 scaledBaseCenter = baseCenter * parentScale;
 
     const glm::vec3 attachPos(
-        baseCenter.x + attachRadius * std::cos(theta),
-        baseCenter.y,
-        baseCenter.z + attachRadius * std::sin(theta)
+        scaledBaseCenter.x + attachRadius * std::cos(theta),
+        scaledBaseCenter.y,
+        scaledBaseCenter.z + attachRadius * std::sin(theta)
     );
 
     // Points cylinder downward (-Y), with local +X facing forward (-Z) and local +Y facing right (+X)
@@ -212,9 +222,10 @@ void initialize_scene( Viewer& viewer )
     bobMaterial->setAmbient(glm::vec3(2.0f));
     TexturedLightedMeshRenderablePtr bob = std::make_shared<TexturedLightedMeshRenderable>(
         texturedLightShader, bob_path, bobMaterial, bob_texture_path);
-    const glm::vec3 bobPosition(5.0f, 0.0f, 0.0f);
+    const glm::vec3 bobPosition(5.0f, 0.0f, 10.0f);
     bob->setGlobalTransform(getTranslationMatrix(bobPosition));
-    addFloatingAnimation(bob, bobPosition);
+    //change the rotation of bob 
+    addFloatingAnimation(bob, bobPosition, -float(M_PI) * 0.5f);
 
     const glm::vec3 bobLightColor(1.0f, 0.2f, 0.55f);
     PointLightPtr bobLight = std::make_shared<PointLight>(
@@ -237,8 +248,8 @@ void initialize_scene( Viewer& viewer )
         texturedLightShader, ryan_path, ryanMaterial, ryan_texture_path);
 
 
-    // Normalize Ryan's mesh in local space so the animated tentacles stay at scene scale.
-    const float ryanScale = 13.8f;
+    // Scale Ryan's mesh and tentacles together while centering the mesh locally.
+    const float ryanScale = 5.0f;
     const glm::vec3 ryanMeshCenter(-0.025321f, 0.542149f, -0.081907f);
     const glm::vec3 ryanBodyCenter(0.0f, 3.21f, 0.24f);
     ryan->setLocalTransform(getTranslationMatrix(ryanBodyCenter) *
@@ -249,8 +260,9 @@ void initialize_scene( Viewer& viewer )
     addFloatingAnimation(ryan, ryanPosition);
     const glm::vec3 ryanTentacleBase(0.01f, 1.77f, 0.58f);
     addTentacles(ryan, flatShader2, ryanTentacleBase, loopDuration, numKeyframes,
-                 jellyfishTentacles, tentacleJoints, tentacleSegmentLength, 0.78f);
-    addArmTentacle(ryan, flatShader2, ryanTentacleBase);
+                 jellyfishTentacles, tentacleJoints, tentacleSegmentLength, 0.78f,
+                 cylinderIndexed, cylinderSlices, cylinderVertexNormals, ryanScale);
+    addArmTentacle(ryan, flatShader2, ryanTentacleBase, ryanScale);
     viewer.addRenderable(ryan);
 
     viewer.startAnimation();
@@ -258,7 +270,7 @@ void initialize_scene( Viewer& viewer )
 
 int main() 
 {
-    glm::vec4 background_color(0.8,0.8,0.8,1);
+    glm::vec4 background_color(0.012f, 0.018f, 0.045f, 1.0f);
 	Viewer viewer(1280,720, background_color);
 	initialize_scene(viewer);
 
