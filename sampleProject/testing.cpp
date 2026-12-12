@@ -38,6 +38,26 @@ void addFloatingAnimation(
         body->addGlobalTransformKeyframe(GeometricTransformation(position, rotation, glm::vec3(1.0f)), t);
     }
 }
+
+void addFloatingTravelAnimation(
+    const KeyframedHierarchicalRenderablePtr& body,
+    const glm::vec3& startPosition,
+    const glm::vec3& destination,
+    float travelDuration)
+{
+    constexpr unsigned int travelKeyframes = 10u;
+    for (unsigned int k = 0u; k <= travelKeyframes; ++k) {
+        const float progress = float(k) / float(travelKeyframes);
+        const float t = travelDuration * progress;
+        const float phase = 2.0f * float(M_PI) * t / loopDuration;
+        const glm::vec3 position = glm::mix(startPosition, destination, progress)
+            + glm::vec3(0.0f, 0.4f * std::sin(phase), 0.15f * std::cos(phase));
+        const glm::quat tilt = glm::angleAxis(0.08f * std::sin(phase), glm::vec3(0.0f, 0.0f, 1.0f))
+            * glm::angleAxis(0.06f * std::cos(phase), glm::vec3(1.0f, 0.0f, 0.0f));
+        body->addGlobalTransformKeyframe(
+            GeometricTransformation(position, tilt, glm::vec3(1.0f)), t);
+    }
+}
 } // namespace
 
 void addTentacles(
@@ -52,31 +72,27 @@ void addTentacles(
     float attachRadius = 0.55f,
     bool indexed = false,
     unsigned int slices = 20u,
-    bool vertexNormals = true,
-    float parentScale = 1.0f)
+    bool vertexNormals = true)
 {
-    const glm::vec3 scaledBaseCenter = baseCenter * parentScale;
-    const float scaledAttachRadius = attachRadius * parentScale;
-    const float scaledSegmentLength = segmentLength * parentScale;
-    const float segmentScaleZ = scaledSegmentLength / 5.0f; // unit cylinder has height 5 along +Z
+    const float segmentScaleZ = segmentLength / 5.0f; // unit cylinder has height 5 along +Z
     const glm::quat qDown = glm::angleAxis(float(M_PI) * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
 
     for (unsigned int i = 0u; i < numTentacles; ++i) {
         float theta = float(M_PI) * (0.25f + 2.0f * float(i) / float(numTentacles));
         glm::vec3 attachPos(
-            scaledBaseCenter.x + scaledAttachRadius * std::cos(theta),
-            scaledBaseCenter.y,
-            scaledBaseCenter.z + scaledAttachRadius * std::sin(theta)
+            baseCenter.x + attachRadius * std::cos(theta),
+            baseCenter.y,
+            baseCenter.z + attachRadius * std::sin(theta)
         );
         glm::quat qOrient = glm::angleAxis(float(M_PI) * 0.5f - theta, glm::vec3(0.0f, 1.0f, 0.0f)) * qDown;
 
         HierarchicalRenderablePtr parent = parentBody;
         for (unsigned int j = 0u; j < numJoints; ++j) {
             CylinderMeshRenderablePtr joint = std::make_shared<CylinderMeshRenderable>(shader, indexed, slices, vertexNormals);
-            float radius = (0.15f - 0.025f * float(j)) * parentScale;
+            float radius = 0.15f - 0.025f * float(j);
             joint->setLocalTransform(getScaleMatrix(radius, radius, segmentScaleZ));
 
-            glm::vec3 jointPos = (j == 0u) ? attachPos : glm::vec3(0.0f, 0.0f, scaledSegmentLength);
+            glm::vec3 jointPos = (j == 0u) ? attachPos : glm::vec3(0.0f, 0.0f, segmentLength);
             glm::quat baseRot = (j == 0u) ? qOrient : glm::quat();
 
             // Traveling wave along the joints for a floating jellyfish motion
@@ -104,21 +120,19 @@ void addTentacles(
 void addArmTentacle(
     const HierarchicalRenderablePtr& parentBody,
     const ShaderProgramPtr& shader,
-    const glm::vec3& baseCenter,
-    float parentScale = 1.0f
+    const glm::vec3& baseCenter
     )
 {
     const float theta = 0.0f;
-    const float attachRadius = 0.85f * parentScale;
-    const float segmentLength = 1.2f * parentScale;
-    const float upperArmRadius = 0.24f * parentScale;
-    const float forearmRadius = 0.19f * parentScale;
-    const glm::vec3 scaledBaseCenter = baseCenter * parentScale;
+    const float attachRadius = 0.85f;
+    const float segmentLength = 1.2f;
+    const float upperArmRadius = 0.24f;
+    const float forearmRadius = 0.19f;
 
     const glm::vec3 attachPos(
-        scaledBaseCenter.x + attachRadius * std::cos(theta),
-        scaledBaseCenter.y,
-        scaledBaseCenter.z + attachRadius * std::sin(theta)
+        baseCenter.x + attachRadius * std::cos(theta),
+        baseCenter.y,
+        baseCenter.z + attachRadius * std::sin(theta)
     );
 
     // Points cylinder downward (-Y), with local +X facing forward (-Z) and local +Y facing right (+X)
@@ -169,12 +183,12 @@ void addArmTentacle(
     }
 
     upperArm->addGlobalTransformKeyframe(
-        GeometricTransformation(attachPos, upperArmOrientation, glm::vec3(1.0f)), 5.0f);
+        GeometricTransformation(attachPos, upperArmOrientation, glm::vec3(1.0f)), 30.0f);
     forearm->addGlobalTransformKeyframe(
         GeometricTransformation(glm::vec3(0.0f, 0.0f, segmentLength),
                                 glm::quat(),
                                 glm::vec3(1.0f)),
-        5.0f);
+            30.0f);
 
     HierarchicalRenderable::addChild(parentBody, upperArm);
     HierarchicalRenderable::addChild(upperArm, forearm);
@@ -227,6 +241,8 @@ void initialize_scene( Viewer& viewer )
     //change the rotation of bob 
     addFloatingAnimation(bob, bobPosition, -float(M_PI) * 0.5f);
 
+
+    //Red light for sexyjoy
     const glm::vec3 bobLightColor(1.0f, 0.2f, 0.55f);
     PointLightPtr bobLight = std::make_shared<PointLight>(
         glm::vec3(5.0f, 2.0f, 0.0f), glm::vec3(0.35f), bobLightColor, bobLightColor,
@@ -243,13 +259,13 @@ void initialize_scene( Viewer& viewer )
     const std::string ryan_path = SFML_GRAPHICS_ASSET_DIR "/meshes/ryan/ryan.obj";
     const std::string ryan_texture_path = SFML_GRAPHICS_ASSET_DIR "/meshes/ryan/Scaniverse_2026_11_30_112047.jpg";
     MaterialPtr ryanMaterial = Material::Pearl();
-    ryanMaterial->setAmbient(glm::vec3(4.0f));
+    ryanMaterial->setAmbient(glm::vec3(0.5f));
     TexturedLightedMeshRenderablePtr ryan = std::make_shared<TexturedLightedMeshRenderable>(
         texturedLightShader, ryan_path, ryanMaterial, ryan_texture_path);
 
 
-    // Scale Ryan's mesh and tentacles together while centering the mesh locally.
-    const float ryanScale = 5.0f;
+    // Normalize Ryan's mesh in local space so the animated tentacles stay at scene scale.
+    const float ryanScale = 10.0f;
     const glm::vec3 ryanMeshCenter(-0.025321f, 0.542149f, -0.081907f);
     const glm::vec3 ryanBodyCenter(0.0f, 3.21f, 0.24f);
     ryan->setLocalTransform(getTranslationMatrix(ryanBodyCenter) *
@@ -257,13 +273,30 @@ void initialize_scene( Viewer& viewer )
                             getTranslationMatrix(-ryanMeshCenter));
     const glm::vec3 ryanPosition(-1.0f, 0.0f, 0.0f);
     ryan->setGlobalTransform(getTranslationMatrix(ryanPosition));
-    addFloatingAnimation(ryan, ryanPosition);
+    const glm::vec3 ryanDestination(0.0f, 0.0f, 10.0f);
+    addFloatingTravelAnimation(ryan, ryanPosition, ryanDestination, 5.0f);
+    const glm::quat ryanTurn = glm::angleAxis(float(M_PI) * 0.5f, glm::vec3(0.0f, 1.0f, 0.0f));
+    const GeometricTransformation ryanDestinationPose(
+        ryanDestination, ryanTurn, glm::vec3(1.0f));
+    ryan->addGlobalTransformKeyframe(
+        ryanDestinationPose, 7.0f);
+    ryan->addGlobalTransformKeyframe(
+        ryanDestinationPose, 30.0f);
+    ryan->addGlobalTransformKeyframe(
+        ryanDestinationPose, 31.0f);
     const glm::vec3 ryanTentacleBase(0.01f, 1.77f, 0.58f);
     addTentacles(ryan, flatShader2, ryanTentacleBase, loopDuration, numKeyframes,
-                 jellyfishTentacles, tentacleJoints, tentacleSegmentLength, 0.78f,
-                 cylinderIndexed, cylinderSlices, cylinderVertexNormals, ryanScale);
-    addArmTentacle(ryan, flatShader2, ryanTentacleBase, ryanScale);
+                 jellyfishTentacles, tentacleJoints, tentacleSegmentLength, 0.78f);
+    addArmTentacle(ryan, flatShader2, ryanTentacleBase);
     viewer.addRenderable(ryan);
+
+
+    const glm::vec3 blueLightColor(0.0f, 0.0f, 1.0f);
+    PointLightPtr blueLight = std::make_shared<PointLight>(
+        glm::vec3(0.0f, 2.0f, 3.0f), glm::vec3(0.35f), blueLightColor, blueLightColor,
+        1.0f, 0.08f, 0.02f);
+    addFloatingAnimation(blueLight, ryanPosition);
+    viewer.addPointLight(blueLight);
 
     viewer.startAnimation();
 }
