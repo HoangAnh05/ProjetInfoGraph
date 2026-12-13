@@ -1,11 +1,14 @@
 #include <Viewer.hpp>
 #include <ShaderProgram.hpp>
 #include <GeometricTransformation.hpp>
+#include <CylinderMeshRenderable.hpp>
+#include <HierarchicalRenderable.hpp>
 #include <Plane.hpp>
 #include <QuadMeshRenderable.hpp>
 #include <Utils.hpp>
 #include <gl_helper.hpp>
 #include <lighting/Light.hpp>
+#include <lighting/LightedMeshRenderable.hpp>
 #include <lighting/Material.hpp>
 #include <lighting/PointLightRenderable.hpp>
 #include <texturing/TexturedLightedMeshRenderable.hpp>
@@ -18,6 +21,7 @@
 
 #include <cmath>
 #include <cstdlib>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -25,6 +29,9 @@ namespace {
 constexpr float animationDuration = 4.0f;
 constexpr float pi = 3.14159265358979323846f;
 constexpr float floorHeight = 1.0f;
+constexpr unsigned int tentacleCount = 10u;
+constexpr unsigned int tentacleJointCount = 5u;
+constexpr float tentacleSegmentLength = 0.7f;
 
 void addCharacterMotion(
     const KeyframedHierarchicalRenderablePtr& character,
@@ -42,6 +49,84 @@ void addCharacterMotion(
             glm::angleAxis(baseYaw + 0.035f * std::sin(phase), glm::vec3(0.0f, 1.0f, 0.0f));
         character->addGlobalTransformKeyframe(
             GeometricTransformation(position, rotation, glm::vec3(1.0f)), time);
+    }
+}
+
+void addTentacles(
+    const HierarchicalRenderablePtr& parentBody,
+    const ShaderProgramPtr& shader,
+    const glm::vec3& baseCenter,
+    float attachRadius = 0.55f)
+{
+    const float segmentScaleZ = tentacleSegmentLength / 5.0f;
+    const glm::quat qDown = glm::angleAxis(pi * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
+
+    for (unsigned int i = 0u; i < tentacleCount; ++i) {
+        const float theta = pi * (0.25f + 2.0f * float(i) / float(tentacleCount));
+        const glm::vec3 attachPos(
+            baseCenter.x + attachRadius * std::cos(theta),
+            baseCenter.y,
+            baseCenter.z + attachRadius * std::sin(theta));
+        const glm::quat orientation =
+            glm::angleAxis(pi * 0.5f - theta, glm::vec3(0.0f, 1.0f, 0.0f)) * qDown;
+
+        HierarchicalRenderablePtr parent = parentBody;
+        for (unsigned int j = 0u; j < tentacleJointCount; ++j) {
+            CylinderMeshRenderablePtr joint = std::make_shared<CylinderMeshRenderable>(
+                shader, false, 20u, true);
+            const float radius = 0.15f - 0.025f * float(j);
+            joint->setLocalTransform(getScaleMatrix(radius, radius, segmentScaleZ));
+
+            const glm::vec3 jointPos = j == 0u
+                ? attachPos
+                : glm::vec3(0.0f, 0.0f, tentacleSegmentLength);
+            const glm::quat baseRotation = j == 0u ? orientation : glm::quat();
+            const float jointLag = 0.55f * float(j) + 0.35f * float(i);
+            const float outwardBias = j == 0u ? -0.25f : 0.05f;
+            const float amplitude = j == 0u ? 0.22f : 0.28f;
+
+            for (unsigned int k = 0u; k <= 8u; ++k) {
+                const float time = animationDuration * float(k) / 8.0f;
+                const float wave = 2.0f * pi * float(k) / 8.0f - jointLag;
+                const float swingX = outwardBias + amplitude * std::sin(wave);
+                const float swayY = 0.08f * std::cos(wave);
+                const glm::quat rotation = baseRotation
+                    * glm::angleAxis(swingX, glm::vec3(1.0f, 0.0f, 0.0f))
+                    * glm::angleAxis(swayY, glm::vec3(0.0f, 1.0f, 0.0f));
+                joint->addGlobalTransformKeyframe(
+                    GeometricTransformation(jointPos, rotation, glm::vec3(1.0f)), time);
+            }
+
+            HierarchicalRenderable::addChild(parent, joint);
+            parent = joint;
+        }
+    }
+}
+
+void addWallSpheres(
+    const HierarchicalRenderablePtr& wall,
+    const ShaderProgramPtr& sphereShader,
+    const MaterialPtr& sphereMaterial)
+{
+    std::vector<glm::vec3> spherePositions;
+    std::vector<glm::vec3> sphereNormals;
+    std::vector<glm::vec2> sphereTextureCoordinates;
+    getUnitSphere(spherePositions, sphereNormals, sphereTextureCoordinates, 12u, 16u, true);
+    const std::vector<glm::vec4> sphereColors(
+        spherePositions.size(), glm::vec4(1.0f));
+
+    std::mt19937 randomEngine(42u);
+    std::uniform_real_distribution<float> xDistribution(-4.7f, 4.7f);
+    std::uniform_real_distribution<float> yDistribution(0.45f, 6.1f);
+    std::uniform_real_distribution<float> radiusDistribution(0.14f, 0.28f);
+
+    for (unsigned int i = 0u; i < 18u; ++i) {
+        LightedMeshRenderablePtr sphere = std::make_shared<LightedMeshRenderable>(
+            sphereShader, spherePositions, sphereNormals, sphereColors, sphereMaterial);
+        sphere->setLocalTransform(getScaleMatrix(radiusDistribution(randomEngine)));
+        sphere->setGlobalTransform(getTranslationMatrix(
+            xDistribution(randomEngine), yDistribution(randomEngine), -0.22f));
+        HierarchicalRenderable::addChild(wall, sphere);
     }
 }
 
@@ -135,6 +220,18 @@ void initializeScene(Viewer& viewer)
         SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
     viewer.addShaderProgram(flatShader);
 
+    ShaderProgramPtr bobTentacleShader = std::make_shared<ShaderProgram>(
+        SFML_GRAPHICS_ASSET_DIR "/shaders/bobPinkVertex.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment2.glsl");
+    viewer.addShaderProgram(bobTentacleShader);
+
+    ShaderProgramPtr sphereShader = std::make_shared<ShaderProgram>(
+        SFML_GRAPHICS_ASSET_DIR "/shaders/phongVertex.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/phongFragment.glsl");
+    viewer.addShaderProgram(sphereShader);
+    MaterialPtr sphereMaterial = std::make_shared<Material>(
+        glm::vec3(0.3f), glm::vec3(1.0f), glm::vec3(0.75f), 32.0f);
+
     ShaderProgramPtr textureShader = std::make_shared<ShaderProgram>(
         SFML_GRAPHICS_ASSET_DIR "/shaders/textureVertex.glsl",
         SFML_GRAPHICS_ASSET_DIR "/shaders/textureFragment.glsl");
@@ -175,6 +272,7 @@ void initializeScene(Viewer& viewer)
         glm::vec4(1.0f, 0.08f, 0.42f, 1.0f));
     HierarchicalRenderable::addChild(backdrop, cyanPanel);
     HierarchicalRenderable::addChild(backdrop, pinkPanel);
+    addWallSpheres(backdrop, sphereShader, sphereMaterial);
     viewer.addRenderable(backdrop);
 
     const std::string bobMeshPath = SFML_GRAPHICS_ASSET_DIR "/meshes/sexyjoy/head.obj";
@@ -185,6 +283,7 @@ void initializeScene(Viewer& viewer)
         textureShader, bobMeshPath, bobMaterial, bobTexturePath);
     const glm::vec3 bobPosition(1.8f, 0.0f, 0.1f);
     addCharacterMotion(bob, bobPosition, 0.18f, true);
+    addTentacles(bob, bobTentacleShader, glm::vec3(-0.36f, 1.35f, 0.24f));
     viewer.addRenderable(bob);
 
     const std::string ryanMeshPath = SFML_GRAPHICS_ASSET_DIR "/meshes/ryan/ryan.obj";
@@ -201,6 +300,7 @@ void initializeScene(Viewer& viewer)
         getScaleMatrix(13.8f) *
         getTranslationMatrix(-ryanMeshCenter));
     addCharacterMotion(ryan, glm::vec3(-2.2f, 0.0f, 0.15f), -0.18f, false);
+    addTentacles(ryan, flatShader, glm::vec3(0.01f, 1.77f, 0.58f), 0.78f);
     viewer.addRenderable(ryan);
 
     addPointLight(viewer, flatShader, glm::vec3(-2.5f, 5.3f, -0.4f),
