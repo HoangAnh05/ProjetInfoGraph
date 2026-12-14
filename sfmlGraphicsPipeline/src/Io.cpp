@@ -54,10 +54,12 @@ bool read_obj(const std::string& filename,
             }
         }
 
+        // TinyObjLoader restarts its vertex indices for each shape and material group.
+        const unsigned int vertexOffset = static_cast<unsigned int>(positions.size());
         assert((shapes[i].mesh.indices.size() % 3) == 0);
         for (size_t f = 0; f < shapes[i].mesh.indices.size(); f++) 
         {
-            triangles.push_back( shapes[i].mesh.indices[f] );
+            triangles.push_back( vertexOffset + shapes[i].mesh.indices[f] );
         }
         assert((shapes[i].mesh.positions.size() % 3) == 0);
         for (size_t v = 0; v < shapes[i].mesh.positions.size() / 3; v++) 

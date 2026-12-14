@@ -66,6 +66,8 @@ uniform int numberOfSpotLight = 0;
 uniform SpotLight spotLight[MAX_NR_SPOT_LIGHTS];
 
 uniform sampler2D texSampler;
+uniform vec3 neonEmission = vec3(0.0);
+uniform float colorSaturation = 1.0;
 
 // Surfel: a SURFace ELement. All coordinates are in world space
 in vec2 surfel_texCoord;
@@ -178,5 +180,12 @@ void main()
         tmpColor += computeSpotLight(spotLight[i], surfel_to_camera);
 
     vec4 textureColor = texture(texSampler, surfel_texCoord);
-    outColor = textureColor*vec4(tmpColor,1.0);
+    float luminance = dot(textureColor.rgb, vec3(0.299, 0.587, 0.114));
+    textureColor.rgb = mix(vec3(luminance), textureColor.rgb, colorSaturation);
+    outColor = textureColor * vec4(tmpColor, 1.0);
+    if (any(greaterThan(neonEmission, vec3(0.0)))) {
+        float grazing = 1.0 - clamp(dot(normalize(surfel_normal), surfel_to_camera), 0.0, 1.0);
+        float rim = grazing * grazing * grazing;
+        outColor.rgb += neonEmission * (0.13 + 0.16 * luminance + 0.85 * rim);
+    }
 }

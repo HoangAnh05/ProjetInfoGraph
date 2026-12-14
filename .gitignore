@@ -5,3 +5,7 @@
 # Keep mesh assets visible even when global rules ignore *.obj.
 !/sfmlGraphicsPipeline/meshes/
 !/sfmlGraphicsPipeline/meshes/**
+
+# CMake cache files and directories.
+CMakeCache.txt
+CMakeFiles/

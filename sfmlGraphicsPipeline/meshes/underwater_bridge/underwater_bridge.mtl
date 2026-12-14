@@ -1,0 +1,131 @@
+# Intake Walkway No. 07 | texture and OBJ belong in this directory.
+# The atlas bottom-right cell is the amber lamp lens.
+
+newmtl Hull_Steel
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.19 0.19 0.19
+Ns 30
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Galvanized_Steel
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.29 0.29 0.29
+Ns 46
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Dark_Gasket
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.09 0.09 0.09
+Ns 14
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Oxidized_Iron
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.2 0.2 0.2
+Ns 32
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Deck_Plate
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.22 0.22 0.22
+Ns 35
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Deck_Grating
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.24 0.24 0.24
+Ns 38
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Safety_Stripe
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.14 0.14 0.14
+Ns 22
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Stencilled_Sign
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.13 0.13 0.13
+Ns 20
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Mineral_Deposits
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.12 0.12 0.12
+Ns 19
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Ivory_Lane_Paint
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.13 0.13 0.13
+Ns 20
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Rail_Steel
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.23 0.23 0.23
+Ns 36
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Foundry_Iron
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.13 0.13 0.13
+Ns 20
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Bay_Marker
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.18 0.18 0.18
+Ns 28
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Ribbed_Hose
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.12 0.12 0.12
+Ns 19
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Enamel_Paint
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.15 0.15 0.15
+Ns 24
+illum 2
+map_Kd underwater_bridge_atlas.png
+
+newmtl Amber_Lens
+Ka 0.21 0.21 0.21
+Kd 1.0 1.0 1.0
+Ks 0.22 0.22 0.22
+Ns 35
+illum 2
+Ke 0.36 0.15 0.025
+map_Kd underwater_bridge_atlas.png
