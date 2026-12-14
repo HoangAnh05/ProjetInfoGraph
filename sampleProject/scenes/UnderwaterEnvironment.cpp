@@ -14,8 +14,6 @@ constexpr float tau = 6.28318530718f;
 constexpr float bridgeDeckY = -1.65f;
 constexpr float entryZ = -3.58f;
 constexpr float intakeZ = 14.58f;
-constexpr float landingLampY = 3.07f;
-constexpr float landingLampOffset = 2.67f;
 const glm::vec3 silt(0.28f, 0.27f, 0.25f);
 const glm::vec3 sediment(0.22f, 0.25f, 0.24f);
 const glm::vec3 shale(0.255f, 0.27f, 0.275f);
@@ -59,7 +57,8 @@ float seabedHeight(float x, float z)
 class Seabed : public MeshRenderable
 {
 public:
-    explicit Seabed(const ShaderProgramPtr& shader) : MeshRenderable(shader, true), m_random(71)
+    Seabed(const ShaderProgramPtr& shader, const glm::vec3& waterColor)
+        : MeshRenderable(shader, true), m_waterColor(waterColor), m_random(71)
     {
         buildTerrain();
         scatterRocks();
@@ -69,6 +68,13 @@ public:
     }
 
 private:
+    void do_draw() override
+    {
+        glcheck(glUniform3f(m_shaderProgram->getUniformLocation("waterColor"),
+                            m_waterColor.r, m_waterColor.g, m_waterColor.b));
+        MeshRenderable::do_draw();
+    }
+
     struct Site
     {
         glm::vec3 origin;
@@ -327,7 +333,6 @@ private:
             block(site, {side * 2.64f, 0.93f, 3.54f}, {0.68f, 5.19f, 0.66f}, iron);
             block(site, {side * 3.82f, -1.37f, 3.47f}, {1.92f, 0.50f, 0.65f}, concrete * 1.13f);
             block(site, {side * 3.72f, 2.15f, 3.50f}, {1.62f, 0.53f, 0.76f}, panel);
-            block(site, {side * 2.48f, 1.08f, 3.187f}, {0.07f, 1.84f, 0.035f}, lamp * 0.46f, -1.0f);
             for (float z : {4.23f, 5.68f, 7.13f, 8.58f}) {
                 block(site, {side * 4.79f, 2.11f, z}, {0.40f, 7.34f, 0.24f}, concrete * 0.86f);
                 block(site, {side * 2.31f, 0.52f, z}, {0.20f, 4.2f, 0.19f}, panel);
@@ -336,19 +341,12 @@ private:
 
         block(site, {0, 3.62f, 3.63f}, {7.05f, 0.69f, 1.70f}, iron);
         block(site, {0, 3.91f, 6.50f}, {8.05f, 0.71f, 6.62f}, concrete);
-        block(site, {0, 3.29f, landingLampOffset + 0.10f}, {2.71f, 0.27f, 0.49f}, iron);
-        block(site, {0, landingLampY + 0.10f, landingLampOffset}, {2.02f, 0.15f, 0.20f}, lamp, -1.0f);
-        for (float x : {-0.77f, 0.0f, 0.77f}) {
-            block(site, {x, 3.14f, landingLampOffset - 0.03f}, {0.052f, 0.08f, 0.30f}, iron);
-        }
-
         // The doorway opens onto a recessed maintenance corridor with a ribbed bulkhead.
         block(site, {0, 0.86f, 9.84f}, {4.91f, 5.03f, 0.46f}, iron * 0.60f);
         block(site, {0, 0.71f, 9.48f}, {2.87f, 4.60f, 0.46f}, panel);
         for (int rung = 0; rung < 9; ++rung) {
             block(site, {0, -0.95f + 0.405f * rung, 9.21f}, {2.77f, 0.065f, 0.081f}, iron * 1.41f);
         }
-        block(site, {0, 2.99f, 9.14f}, {1.68f, 0.09f, 0.09f}, lamp * 0.52f, -1.0f);
 
         block(site, {0, (roof + 4.2f) * 0.5f, 6.95f}, {8.43f, roof - 4.2f, 5.68f}, concrete * 0.84f);
         block(site, {0, roof + 0.16f, 7.04f}, {9.44f, 0.41f, 6.61f}, panel);
@@ -563,13 +561,15 @@ private:
         }
     }
 
+    glm::vec3 m_waterColor;
     std::mt19937 m_random;
 };
 
 class WaterVolume : public Renderable
 {
 public:
-    explicit WaterVolume(const ShaderProgramPtr& shader) : Renderable(shader)
+    WaterVolume(const ShaderProgramPtr& shader, const glm::vec3& waterColor)
+        : Renderable(shader), m_waterColor(waterColor)
     {
         priority() = -1;
         glcheck(glGenVertexArrays(1, &m_vao));
@@ -584,6 +584,8 @@ private:
     void do_draw() override
     {
         // The triangle is at the far plane, so it only shades water behind opaque geometry.
+        glcheck(glUniform3f(m_shaderProgram->getUniformLocation("waterColor"),
+                            m_waterColor.r, m_waterColor.g, m_waterColor.b));
         glcheck(glDepthFunc(GL_LEQUAL));
         glcheck(glDepthMask(GL_FALSE));
         glcheck(glBindVertexArray(m_vao));
@@ -593,40 +595,7 @@ private:
         glcheck(glDepthFunc(GL_LESS));
     }
 
-    GLuint m_vao = 0;
-};
-
-class PortalLightShafts : public Renderable
-{
-public:
-    explicit PortalLightShafts(const ShaderProgramPtr& shader) : Renderable(shader)
-    {
-        priority() = -2;
-        glcheck(glGenVertexArrays(1, &m_vao));
-    }
-
-    ~PortalLightShafts() override
-    {
-        glcheck(glDeleteVertexArrays(1, &m_vao));
-    }
-
-private:
-    void do_draw() override
-    {
-        glcheck(glUniform3f(m_shaderProgram->getUniformLocation("lampLayout"),
-                            entryZ - landingLampOffset, intakeZ + landingLampOffset, landingLampY));
-        glcheck(glUniform3f(m_shaderProgram->getUniformLocation("lampColor"), lamp.r, lamp.g, lamp.b));
-        glcheck(glEnable(GL_BLEND));
-        glcheck(glBlendFunc(GL_ONE, GL_ONE));
-        glcheck(glDepthMask(GL_FALSE));
-        glcheck(glBindVertexArray(m_vao));
-        glcheck(glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, 2));
-        glcheck(glBindVertexArray(0));
-        glcheck(glDepthMask(GL_TRUE));
-        glcheck(glBlendFunc(GL_ONE, GL_ZERO));
-        glcheck(glDisable(GL_BLEND));
-    }
-
+    glm::vec3 m_waterColor;
     GLuint m_vao = 0;
 };
 
@@ -662,31 +631,19 @@ private:
 };
 } // namespace
 
-void addUnderwaterEnvironment(Viewer& viewer)
+void addUnderwaterEnvironment(Viewer& viewer, const glm::vec3& waterColor)
 {
     const auto seabedShader = std::make_shared<ShaderProgram>(
         SFML_GRAPHICS_ASSET_DIR "/shaders/textureVertex.glsl",
         SFML_GRAPHICS_ASSET_DIR "/shaders/seabedFragment.glsl");
     viewer.addShaderProgram(seabedShader);
-    viewer.addRenderable(std::make_shared<Seabed>(seabedShader));
-
-    for (float z : {entryZ - landingLampOffset, intakeZ + landingLampOffset}) {
-        viewer.addPointLight(std::make_shared<PointLight>(
-            glm::vec3(0, landingLampY - 0.24f, z), lamp * 0.012f, lamp * 2.20f, lamp * 1.30f,
-            1.0f, 0.16f, 0.13f));
-    }
+    viewer.addRenderable(std::make_shared<Seabed>(seabedShader, waterColor));
 
     const auto waterShader = std::make_shared<ShaderProgram>(
         SFML_GRAPHICS_ASSET_DIR "/shaders/waterVolumeVertex.glsl",
         SFML_GRAPHICS_ASSET_DIR "/shaders/waterVolumeFragment.glsl");
     viewer.addShaderProgram(waterShader);
-    viewer.addRenderable(std::make_shared<WaterVolume>(waterShader));
-
-    const auto shaftShader = std::make_shared<ShaderProgram>(
-        SFML_GRAPHICS_ASSET_DIR "/shaders/portalShaftVertex.glsl",
-        SFML_GRAPHICS_ASSET_DIR "/shaders/portalShaftFragment.glsl");
-    viewer.addShaderProgram(shaftShader);
-    viewer.addRenderable(std::make_shared<PortalLightShafts>(shaftShader));
+    viewer.addRenderable(std::make_shared<WaterVolume>(waterShader, waterColor));
 
     const auto snowShader = std::make_shared<ShaderProgram>(
         SFML_GRAPHICS_ASSET_DIR "/shaders/marineSnowVertex.glsl",

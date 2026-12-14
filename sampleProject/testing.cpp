@@ -1,36 +1,38 @@
 #include <Viewer.hpp>
 #include "scenes/UnderwaterEnvironment.hpp"
 #include <ShaderProgram.hpp>
-#include <CylinderMeshRenderable.hpp>
+#include <MeshRenderable.hpp>
 #include <HierarchicalRenderable.hpp>
-#include <SphereMeshRenderable.hpp>
 #include <lighting/Light.hpp>
 #include <lighting/Material.hpp>
 #include <texturing/TexturedLightedMeshRenderable.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <gl_helper.hpp>
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstddef>
 #include <vector>
 
 namespace {
-constexpr bool cylinderIndexed = false;
-constexpr unsigned int cylinderSlices = 20u;
-constexpr bool cylinderVertexNormals = true;
 constexpr float tau = 2.0f * float(M_PI);
 constexpr float floatPeriod = 4.0f;
 constexpr float sceneDuration = 31.0f;
-constexpr float travelDuration = 5.0f;
+constexpr float travelDuration = 9.0f;
 constexpr float strokeCount = 3.0f;
 constexpr float powerStrokeEnd = 0.40f;
-const glm::vec3 ryanStart(-1.0f, 0.0f, 0.0f);
-const glm::vec3 ryanDestination(0.0f, 0.0f, 10.0f);
+const glm::vec3 ryanStart(-1.0f, -1.0f, 0.0f);
+const glm::vec3 ryanDestination(0.0f, -1.0f, 10.0f);
 const glm::vec3 joyGlowCenter(-0.36f, 3.30f, 0.24f);
-const glm::vec3 joyGlow(0.72f, 0.67f, 0.71f);
-const glm::vec4 underwaterColor(0.075f, 0.086f, 0.091f, 1.0f);
+const glm::vec3 joyGlow(1.0f, 0.14f, 0.53f);
+const glm::vec4 underwaterColor(0.05f, 0.05f, 0.05f, 1.0f);
 constexpr float characterSaturation = 0.19f;
+
+float joyGlowStrength(float time)
+{
+    return glm::smoothstep(0.55f * travelDuration, 0.93f * travelDuration, std::fmod(time, sceneDuration));
+}
 
 void addFloatingAnimation(
     const KeyframedHierarchicalRenderablePtr& body,
@@ -46,7 +48,7 @@ void addFloatingAnimation(
         glm::quat tilt = glm::angleAxis(0.08f * std::sin(phase), glm::vec3(0.0f, 0.0f, 1.0f))
                           * glm::angleAxis(0.06f * std::cos(phase), glm::vec3(1.0f, 0.0f, 0.0f));
         glm::quat rotation = glm::angleAxis(baseYaw, glm::vec3(0.0f, 1.0f, 0.0f)) * tilt;
-        body->addGlobalTransformKeyframe(GeometricTransformation(position, rotation, glm::vec3(1.0f)), t);
+        body->addGlobalTransformKeyframe(GeometricTransformation(position, rotation, glm::vec3(2.0f)), t);
     }
 }
 
@@ -94,10 +96,10 @@ private:
         glm::vec3 position = glm::mix(ryanStart, ryanDestination, progress);
         position.y += 0.19f * effort * std::sin(tau * (phase - 0.14f));
         const float pitch = 0.11f * effort * std::sin(tau * (phase + 0.06f));
-        const float yaw = 0.25f * tau * glm::smoothstep(travelDuration, 7.0f, t);
+        const float yaw = 0.25f * tau * glm::smoothstep(travelDuration, travelDuration + 2.0f, t);
         const glm::quat rotation = glm::angleAxis(yaw, glm::vec3(0.0f, 1.0f, 0.0f))
             * glm::angleAxis(pitch, glm::vec3(1.0f, 0.0f, 0.0f));
-        setGlobalTransform(GeometricTransformation(position, rotation, glm::vec3(1.0f)).toMatrix());
+        setGlobalTransform(GeometricTransformation(position, rotation, glm::vec3(0.3f)).toMatrix());
     }
 };
 
@@ -216,6 +218,7 @@ private:
     void do_animate(float time) override
     {
         const float t = std::fmod(time, m_swimsForward ? sceneDuration : floatPeriod);
+        m_glowStrength = joyGlowStrength(time);
         for (unsigned int i = 0; i < m_strands.size(); ++i) {
             const Strand& strand = m_strands[i];
             const float segmentLength = strand.length / rings;
@@ -244,7 +247,8 @@ private:
     void do_draw() override
     {
         const glm::mat4 modelView = m_viewer->getCamera().viewMatrix() * getModelMatrix();
-        const glm::vec3 color = m_swimsForward ? glm::vec3(0.25f, 0.30f, 0.33f) : joyGlow * 0.68f;
+        const glm::vec3 color = m_swimsForward ? glm::vec3(0.019f, 0.033f, 0.066f)
+            : glm::mix(glm::vec3(0.012f, 0.020f, 0.043f), joyGlow * 0.62f, m_glowStrength);
         glcheck(glUniformMatrix4fv(m_shaderProgram->getUniformLocation("modelViewMat"), 1, GL_FALSE, glm::value_ptr(modelView)));
         glcheck(glUniform3fv(m_shaderProgram->getUniformLocation("baseColor"), 1, glm::value_ptr(color)));
         glcheck(glUniform1i(m_shaderProgram->getUniformLocation("emissive"), !m_swimsForward));
@@ -254,6 +258,7 @@ private:
     }
 
     bool m_swimsForward;
+    float m_glowStrength = 0.0f;
     std::array<glm::vec2, sides> m_ring;
     std::array<float, rings> m_taper;
     std::vector<Strand> m_strands;
@@ -272,17 +277,31 @@ public:
         : TexturedLightedMeshRenderable(shader, mesh, material, texture), m_light(light)
     {}
 
+    float glowStrength() const { return m_glowStrength; }
+
 private:
     void do_animate(float time) override
     {
         TexturedLightedMeshRenderable::do_animate(time);
+
+        const float sceneTime = std::fmod(time, sceneDuration);
+        const float approach = glm::smoothstep(0.0f, 14.0f, sceneTime);
+
+        glm::mat4 pose = getGlobalTransform();
+        pose[3].x = glm::mix(pose[3].x, 9.5f, approach);
+        setGlobalTransform(pose);
+
+        m_glowStrength = joyGlowStrength(time);
         m_light->setGlobalTransform(getGlobalTransform() * getTranslationMatrix(joyGlowCenter));
+        m_light->setAmbient(joyGlow * (0.32f * m_glowStrength));
+        m_light->setDiffuse(joyGlow * (2.65f * m_glowStrength));
+        m_light->setSpecular(joyGlow * (1.34f * m_glowStrength));
     }
 
     void do_draw() override
     {
         const GLint location = m_shaderProgram->getUniformLocation("neonEmission");
-        const glm::vec3 emission = joyGlow * 0.67f;
+        const glm::vec3 emission = joyGlow * (0.95f * m_glowStrength);
         glcheck(glUniform1f(m_shaderProgram->getUniformLocation("colorSaturation"), characterSaturation));
         glcheck(glUniform3fv(location, 1, glm::value_ptr(emission)));
         TexturedLightedMeshRenderable::do_draw();
@@ -290,12 +309,13 @@ private:
     }
 
     PointLightPtr m_light;
+    float m_glowStrength = 0.0f;
 };
 
 class JoyHalo : public Renderable
 {
 public:
-    JoyHalo(const ShaderProgramPtr& shader, const HierarchicalRenderablePtr& joy)
+    JoyHalo(const ShaderProgramPtr& shader, const std::shared_ptr<JoyRenderable>& joy)
         : Renderable(shader), m_joy(joy)
     {
         priority() = -2; // Blend over the water and opaque scenery, before the suspended silt.
@@ -311,7 +331,7 @@ private:
     void do_draw() override
     {
         const glm::vec3 center(m_joy->computeTotalGlobalTransform() * glm::vec4(joyGlowCenter, 1.0f));
-        const glm::vec3 halo = joyGlow * 0.34f;
+        const glm::vec3 halo = joyGlow * (0.84f * m_joy->glowStrength());
         glcheck(glUniform3fv(m_shaderProgram->getUniformLocation("glowCenter"), 1, glm::value_ptr(center)));
         glcheck(glUniform3fv(m_shaderProgram->getUniformLocation("glowColor"), 1, glm::value_ptr(halo)));
         glcheck(glEnable(GL_BLEND));
@@ -325,7 +345,7 @@ private:
         glcheck(glDisable(GL_BLEND));
     }
 
-    HierarchicalRenderablePtr m_joy;
+    std::shared_ptr<JoyRenderable> m_joy;
     GLuint m_vao = 0;
 };
 
@@ -354,82 +374,84 @@ private:
     {
         const glm::vec4& position = m_ryan->getGlobalTransform()[3];
         glcheck(glUniform2f(m_shaderProgram->getUniformLocation("ryanPosition"), position.x, position.z));
+        glcheck(glUniform3f(m_shaderProgram->getUniformLocation("waterColor"),
+                            underwaterColor.r, underwaterColor.g, underwaterColor.b));
         TexturedMeshRenderable::do_draw();
     }
 
     HierarchicalRenderablePtr m_ryan;
 };
 
-void addJoyArm(
-    const HierarchicalRenderablePtr& parentBody,
-    const ShaderProgramPtr& shader,
-    const glm::vec3& attachPos)
+class JoyArmRenderable : public MeshRenderable
 {
-    constexpr float armScale = 1.5f;
-    const float upperArmLength = 0.8f * armScale;
-    const float forearmLength = 0.75f * armScale;
-    const glm::quat qDown = glm::angleAxis(float(M_PI) * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
+public:
+    JoyArmRenderable(const ShaderProgramPtr& shader, const glm::vec3& shoulder)
+        : MeshRenderable(shader, std::string(SFML_GRAPHICS_ASSET_DIR "/meshes/arm-hand-sculpting/joy_arm.obj")),
+          m_shoulder(shoulder)
+    {
+        const glm::vec3 sculptShoulder(-0.88f, 2.84f, 0.04f);
+        // Keep the sculpt's Y axis vertical and turn the bent forearm toward Ryan.
+        const glm::quat alignment = glm::angleAxis(-0.25f * tau, glm::vec3(0, 1, 0));
+        setLocalTransform(glm::mat4_cast(alignment) * getScaleMatrix(0.29f)
+            * getTranslationMatrix(-sculptShoulder));
+        do_animate(0.0f);
+    }
 
-    CylinderMeshRenderablePtr upperArm =
-        std::make_shared<CylinderMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
-    upperArm->setLocalTransform(getScaleMatrix(0.19f * armScale, 0.19f * armScale, upperArmLength / 5.0f));
-
-    CylinderMeshRenderablePtr forearm =
-        std::make_shared<CylinderMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
-    forearm->setLocalTransform(getScaleMatrix(0.15f * armScale, 0.15f * armScale, forearmLength / 5.0f));
-
-    SphereMeshRenderablePtr hand =
-        std::make_shared<SphereMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderSlices, cylinderVertexNormals);
-    hand->setLocalTransform(getScaleMatrix(0.2f * armScale, 0.16f * armScale, 0.24f * armScale));
-
-    CylinderMeshRenderablePtr indexFinger =
-        std::make_shared<CylinderMeshRenderable>(shader, cylinderIndexed, cylinderSlices, cylinderVertexNormals);
-    indexFinger->setLocalTransform(getScaleMatrix(0.06f * armScale, 0.06f * armScale, 0.42f * armScale / 5.0f));
-
-    const auto addPose = [&](float time, float upperLift, float forearmFold) {
-        const glm::quat upperRotation =
-            qDown * glm::angleAxis(-upperLift, glm::vec3(1.0f, 0.0f, 0.0f));
-        const glm::quat forearmRotation =
-            glm::angleAxis(forearmFold, glm::vec3(1.0f, 0.0f, 0.0f));
-
-        upperArm->addGlobalTransformKeyframe(
-            GeometricTransformation(attachPos, upperRotation, glm::vec3(1.0f)), time);
-        forearm->addGlobalTransformKeyframe(
-            GeometricTransformation(glm::vec3(0.0f, 0.0f, upperArmLength),
-                                    forearmRotation, glm::vec3(1.0f)), time);
-        hand->addGlobalTransformKeyframe(
-            GeometricTransformation(glm::vec3(0.0f, 0.0f, forearmLength),
-                                    glm::quat(), glm::vec3(1.0f)), time);
-        indexFinger->addGlobalTransformKeyframe(
-            GeometricTransformation(glm::vec3(0.0f, 0.0f, 0.12f * armScale),
-                                    glm::quat(), glm::vec3(1.0f)), time);
+private:
+    struct Pose
+    {
+        float time;
+        float shoulderLift;
+        float elbowBend;
     };
 
-    const float chinUpperLift = 2.4f;
-    const float chinForearmFold = -float(M_PI) + chinUpperLift;
-    const float pointingUpperLift = float(M_PI) * 0.5f;
+    void do_animate(float time) override
+    {
+        // The sculpt already has a bent elbow. Negative values extend it for the reach.
+        static const std::array<Pose, 7> poses = {{
+            {0.0f, 0.0f, 0.0f},
+            {8.5f, 0.0f, 0.0f},
+            {10.0f, 2.26f, 0.38f},
+            {16.0f, 2.26f, 0.38f},
+            {18.0f, 1.50f, -0.62f},
+            {30.0f, 1.50f, -0.47f},
+            {sceneDuration, 1.44f, -0.36f},
+        }};
+        const float t = std::fmod(time, sceneDuration);
+        const auto next = std::upper_bound(poses.begin(), poses.end(), t,
+            [](float value, const Pose& pose) { return value < pose.time; });
+        const Pose& previous = *(next - 1);
+        const float blend = glm::smoothstep(previous.time, next->time, t);
+        const float lift = glm::mix(previous.shoulderLift, next->shoulderLift, blend);
+        m_elbowBend = glm::mix(previous.elbowBend, next->elbowBend, blend);
+        m_emission = joyGlow * joyGlowStrength(time);
 
-    addPose(0.0f, 0.0f, 0.0f);
-    addPose(8.5f, 0.0f, 0.0f);
-    addPose(10.0f, chinUpperLift, chinForearmFold);
-    addPose(16.0f, chinUpperLift, chinForearmFold);
-    addPose(18.0f, pointingUpperLift, 0.0f);
-    addPose(30.0f, pointingUpperLift, float(M_PI) * 0.2f);
-    addPose(31.0f, pointingUpperLift, float(M_PI) * 0.3f);
+        const glm::quat rotation = glm::angleAxis(-lift, glm::vec3(1, 0, 0));
+        setGlobalTransform(GeometricTransformation(m_shoulder, rotation, glm::vec3(1.0f)).toMatrix());
+    }
 
-    HierarchicalRenderable::addChild(parentBody, upperArm);
-    HierarchicalRenderable::addChild(upperArm, forearm);
-    HierarchicalRenderable::addChild(forearm, hand);
-    HierarchicalRenderable::addChild(hand, indexFinger);
-}
+    void do_draw() override
+    {
+        glcheck(glUniform2f(m_shaderProgram->getUniformLocation("elbowRotation"),
+                            std::cos(m_elbowBend), std::sin(m_elbowBend)));
+        glcheck(glUniform3fv(m_shaderProgram->getUniformLocation("armEmission"), 1,
+                            glm::value_ptr(m_emission)));
+        MeshRenderable::do_draw();
+    }
+
+    glm::vec3 m_shoulder;
+    glm::vec3 m_emission{0.0f};
+    float m_elbowBend = 0.0f;
+};
 
 void initialize_scene( Viewer& viewer )
 {
-    viewer.getCamera().setFov(glm::radians(49.0f));
+    viewer.getCamera().setFov(glm::radians(57.0f));
     viewer.getCamera().setViewMatrix(glm::lookAt(
-        glm::vec3(23.3f, 7.6f, -6.6f), glm::vec3(0.0f, 2.0f, 5.0f), glm::vec3(0.0f, 1.0f, 0.0f)));
+        ryanStart + glm::vec3(1.65f, 2.0f, -6.15f),
+        ryanDestination + glm::vec3(1.5f, 2.15f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f)));
 
-    addUnderwaterEnvironment(viewer);
+    addUnderwaterEnvironment(viewer, glm::vec3(underwaterColor));
 
     ShaderProgramPtr joyArmShader = std::make_shared<ShaderProgram>(
         SFML_GRAPHICS_ASSET_DIR "/shaders/bobPinkVertex.glsl",
@@ -454,9 +476,9 @@ void initialize_scene( Viewer& viewer )
     const std::string joyMesh = SFML_GRAPHICS_ASSET_DIR "/meshes/sexyjoy/head.obj";
     const std::string joyTexture = SFML_GRAPHICS_ASSET_DIR "/meshes/sexyjoy/head.jpg";
     // The positive-X rail is at x = 2.24, between Ryan's route and Joy.
-    const glm::vec3 joyPosition(5.0f, 1.3f, 10.0f);
+    const glm::vec3 joyPosition(15.0f, -5.0f, 10.0f);
     PointLightPtr joyLight = std::make_shared<PointLight>(
-        joyPosition + joyGlowCenter, joyGlow * 0.16f, joyGlow * 1.08f, joyGlow * 0.76f,
+        joyPosition + joyGlowCenter, glm::vec3(0.0f), glm::vec3(0.0f), glm::vec3(0.0f),
         1.0f, 0.10f, 0.045f);
     viewer.addPointLight(joyLight);
 
@@ -468,7 +490,8 @@ void initialize_scene( Viewer& viewer )
     const glm::vec3 joyTentacleBase(-0.55f, 3.15f, 0.0f);
     HierarchicalRenderable::addChild(joy,
         std::make_shared<SwimmingTentacles>(tentacleShader, joyTentacleBase, 0.34f, false));
-    addJoyArm(joy, joyArmShader, glm::vec3(-0.49f, 2.52f, 0.87f));
+    HierarchicalRenderable::addChild(joy,
+        std::make_shared<JoyArmRenderable>(joyArmShader, glm::vec3(0.3f, 2.52f, 0.2f)));
     viewer.addRenderable(joy);
     viewer.addRenderable(std::make_shared<JoyHalo>(haloShader, joy));
 
@@ -496,9 +519,10 @@ void initialize_scene( Viewer& viewer )
     viewer.addShaderProgram(bridgeShader);
     viewer.addRenderable(std::make_shared<BridgeRenderable>(bridgeShader, ryan));
 
+    // Overall light before Joy's reveal. The water and solid meshes use this same moonlight.
     viewer.addDirectionalLight(std::make_shared<DirectionalLight>(
-        glm::normalize(glm::vec3(-0.49f, -0.83f, 0.34f)), glm::vec3(0.16f, 0.18f, 0.19f),
-        glm::vec3(0.41f, 0.43f, 0.43f), glm::vec3(0.38f, 0.40f, 0.41f)));
+        glm::normalize(glm::vec3(0.25f, -0.95f, -0.19f)), glm::vec3(0.003f, 0.007f, 0.020f),
+        glm::vec3(0.015f, 0.037f, 0.105f), glm::vec3(0.015f, 0.039f, 0.112f)));
     viewer.startAnimation();
 }
 
