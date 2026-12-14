@@ -225,6 +225,11 @@ void initializeScene(Viewer& viewer)
         SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment2.glsl");
     viewer.addShaderProgram(bobTentacleShader);
 
+    ShaderProgramPtr ryanTentacleShader = std::make_shared<ShaderProgram>(
+        SFML_GRAPHICS_ASSET_DIR "/shaders/blackVertex.glsl",
+        SFML_GRAPHICS_ASSET_DIR "/shaders/flatFragment.glsl");
+    viewer.addShaderProgram(ryanTentacleShader);
+
     ShaderProgramPtr sphereShader = std::make_shared<ShaderProgram>(
         SFML_GRAPHICS_ASSET_DIR "/shaders/phongVertex.glsl",
         SFML_GRAPHICS_ASSET_DIR "/shaders/phongFragment.glsl");
@@ -300,7 +305,7 @@ void initializeScene(Viewer& viewer)
         getScaleMatrix(13.8f) *
         getTranslationMatrix(-ryanMeshCenter));
     addCharacterMotion(ryan, glm::vec3(-2.2f, 0.0f, 0.15f), -0.18f, false);
-    addTentacles(ryan, flatShader, glm::vec3(0.01f, 1.77f, 0.58f), 0.78f);
+    addTentacles(ryan, ryanTentacleShader, glm::vec3(0.01f, 1.77f, 0.58f), 0.78f);
     viewer.addRenderable(ryan);
 
     addPointLight(viewer, flatShader, glm::vec3(-2.5f, 5.3f, -0.4f),
