@@ -53,7 +53,7 @@ foreach( SOURCE_PATH IN LISTS SOURCE_PATHS)
     endif()
 endforeach()
 
-target_sources(testing PRIVATE scenes/UnderwaterEnvironment.cpp)
+target_sources(testing PRIVATE scenes/UnderwaterEnvironment.cpp scenes/BranchScenes.cpp scenes/SwimmingTentacles.cpp)
 
 # Uncomment to compile in debug mode
 # so you can have access to glcheck(...) macro
