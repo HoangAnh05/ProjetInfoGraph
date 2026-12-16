@@ -12,7 +12,17 @@ struct PointLight
 const int maxPointLights = 10;
 uniform int numberOfPointLight;
 uniform PointLight pointLight[maxPointLights];
+struct DirectionalLight
+{
+    vec3 direction;
+    vec3 ambient;
+    vec3 diffuse;
+    vec3 specular;
+};
+
+uniform DirectionalLight directionalLight[1];
 uniform float time;
+uniform vec3 waterColor;
 
 in vec3 surfel_position;
 in vec3 surfel_normal;
@@ -47,14 +57,12 @@ void main()
     float ripple = sin(p.x * 2.8 + p.y * 1.76 + 3.2 * sediment);
     mottling *= 1.0 + 0.09 * ripple * slope * detail * surfel_color.a;
 
-    const vec3 key = normalize(vec3(0.44, 0.81, -0.38));
+    vec3 key = -directionalLight[0].direction;
     float diffuse = max(dot(n, key), 0.0);
     float caustic = sin(p.x * 2.51 + p.y * 1.36 + time * 0.37)
                    * sin(p.x * 1.41 - p.y * 2.91 - time * 0.44);
     float refracted = smoothstep(0.39, 0.98, caustic) * detail * slope;
-    float nearFill = 1.0 - smoothstep(3.0, 26.0, length(surfel_position.xz - vec2(1.0, 5.0)));
-    vec3 light = vec3(0.16, 0.19, 0.20) + vec3(0.43, 0.46, 0.46) * (diffuse + refracted * 0.19);
-    light += nearFill * vec3(0.088, 0.106, 0.113);
+    vec3 light = directionalLight[0].ambient + directionalLight[0].diffuse * (diffuse + refracted * 0.23);
     for (int i = 0; i < min(numberOfPointLight, maxPointLights); ++i) {
         PointLight lamp = pointLight[i];
         vec3 toLamp = lamp.position - surfel_position;
@@ -66,11 +74,11 @@ void main()
             light += lamp.diffuse * attenuation * max(dot(n, toLamp / radius), 0.0);
         }
     }
-    vec3 color = surfel_color.a < 0.0 ? surfel_color.rgb : surfel_color.rgb * mottling * light;
+    vec3 color = surfel_color.rgb * mottling * light;
     float backscatter = smoothstep(0.12, 0.93, dot(ray.xz, vec2(-0.88, 0.47)))
         * (1.0 - 0.79 * smoothstep(0.12, 0.73, abs(ray.y - 0.09)));
-    vec3 water = mix(vec3(0.023, 0.031, 0.037), vec3(0.075, 0.086, 0.091),
-                     smoothstep(-0.67, 0.17, ray.y)) + backscatter * vec3(0.083, 0.091, 0.095);
+    vec3 water = mix(waterColor * vec3(0.7, 0.6, 0.5), waterColor,
+                     smoothstep(-0.67, 0.17, ray.y)) + backscatter * directionalLight[0].diffuse * 0.045;
     float visibility = exp(-0.023 * max(distanceToCamera - 6.0, 0.0));
     outColor = vec4(mix(water, color, visibility), 1.0);
 }

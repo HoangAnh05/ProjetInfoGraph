@@ -8,7 +8,7 @@
 HierarchicalRenderable::~HierarchicalRenderable(){}
 
 HierarchicalRenderable::HierarchicalRenderable(ShaderProgramPtr shaderProgram) : 
-    Renderable(shaderProgram), m_parent( nullptr ),
+    Renderable(shaderProgram),
     m_globalTransform( glm::mat4(1.0) ), m_localTransform( glm::mat4(1.0) )
 {}
 
@@ -41,16 +41,9 @@ void HierarchicalRenderable::setLocalTransform(const glm::mat4& localTransform)
 
 glm::mat4 HierarchicalRenderable::computeTotalGlobalTransform() const
 {
-    if( m_parent )
-    {
-        //TODO: Get recursive global transformation
-        return m_parent->computeTotalGlobalTransform() * m_globalTransform;
-    }
-    else
-    {
-        //TODO: Get recursive global transformation
-        return m_globalTransform;
-    }  return glm::mat4();
+    if (const auto parent = m_parent.lock())
+        return parent->computeTotalGlobalTransform() * m_globalTransform;
+    return m_globalTransform;
 }
 
 void HierarchicalRenderable::beforeDraw()

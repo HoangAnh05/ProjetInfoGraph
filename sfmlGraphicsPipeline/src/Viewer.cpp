@@ -121,8 +121,12 @@ constexpr const char * g_help_message =
 
 void Viewer::draw()
 {
+    draw(getTime());
+}
+
+void Viewer::draw(float time)
+{
     glcheck(glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT));
-    float time = getTime();
     for( const ShaderProgramPtr & prog : m_programs )
     {
         prog->bind();
@@ -204,8 +208,9 @@ float Viewer::getTime()
 {
     if( m_animationIsStarted )
     {
-        m_simulationTime += Duration( clock::now() - m_lastSimulationTimePoint).count();
-        m_lastSimulationTimePoint = clock::now();
+        const auto now = clock::now();
+        m_simulationTime += Duration(now - m_lastSimulationTimePoint).count();
+        m_lastSimulationTimePoint = now;
     }
     if( m_animationLoop && m_simulationTime >= m_loopDuration )
         m_simulationTime = std::fmod( m_simulationTime, m_loopDuration );
@@ -214,18 +219,23 @@ float Viewer::getTime()
 
 void Viewer::animate()
 {
+    animate(getTime());
+}
+
+void Viewer::animate(float time)
+{
     if(m_animationIsStarted)
     {
         for(const RenderablePtr & r : m_renderables)
-            r->animate( getTime() );
+            r->animate(time);
         for (const DirectionalLightPtr & dl : m_directionalLights)
-            dl->animate( getTime() );
+            dl->animate(time);
         for (const PointLightPtr & pl : m_pointLights)
-            pl->animate( getTime() );
+            pl->animate(time);
         for (const SpotLightPtr & sl : m_spotLights)
-            sl->animate( getTime() );
+            sl->animate(time);
 
-        m_camera.animate( getTime() );
+        m_camera.animate(time);
     }
 }
 
@@ -259,6 +269,15 @@ void Viewer::startAnimation()
 void Viewer::stopAnimation()
 {
     m_animationIsStarted=false;
+}
+
+void Viewer::clearScene()
+{
+    m_renderables.clear();
+    m_directionalLights.clear();
+    m_pointLights.clear();
+    m_spotLights.clear();
+    m_programs.clear();
 }
 
 void Viewer::resetAnimation()

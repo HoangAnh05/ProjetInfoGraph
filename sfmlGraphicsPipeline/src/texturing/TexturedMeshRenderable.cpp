@@ -115,8 +115,9 @@ void TexturedMeshRenderable::update_texture_buffer(){
     glcheck(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST));
     glcheck(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE));
     glcheck(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE));
-    // send the texture
-    glcheck(glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, m_image.getSize().x, m_image.getSize().y, 0, GL_RGBA, GL_UNSIGNED_BYTE, (const GLvoid*)m_image.getPixelsPtr()));
+    // sf::Image supplies one byte per channel, including for the large character scans.
+    glcheck(glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, m_image.getSize().x, m_image.getSize().y,
+                        0, GL_RGBA, GL_UNSIGNED_BYTE, m_image.getPixelsPtr()));
 
     //Release the texture
     glcheck(glBindTexture(GL_TEXTURE_2D, 0));

@@ -14,7 +14,17 @@ const int maxPointLights = 10;
 uniform int numberOfPointLight;
 uniform PointLight pointLight[maxPointLights];
 uniform sampler2D texSampler;
+struct DirectionalLight
+{
+    vec3 direction;
+    vec3 ambient;
+    vec3 diffuse;
+    vec3 specular;
+};
+
+uniform DirectionalLight directionalLight[1];
 uniform float time;
+uniform vec3 waterColor;
 uniform vec2 ryanPosition;
 
 in vec2 surfel_texCoord;
@@ -32,7 +42,7 @@ void main()
     vec3 viewDelta = cameraPosition - surfel_position;
     float distanceToCamera = length(viewDelta);
     vec3 viewDir = viewDelta / max(distanceToCamera, 0.001);
-    const vec3 toSurface = normalize(vec3(-0.45, 0.83, -0.34));
+    vec3 toSurface = -directionalLight[0].direction;
 
     float diffuse = max(dot(normal, toSurface), 0.0);
     float reflection = pow(max(dot(normal, normalize(toSurface + viewDir)), 0.0), 17.0);
@@ -40,8 +50,8 @@ void main()
     float wave = sin(dot(p, vec2(3.1, 2.4)) + time * 0.8)
                * sin(dot(p, vec2(-2.2, 4.0)) - time * 0.6);
     float caustic = smoothstep(0.42, 0.99, wave) * max(normal.y, 0.0);
-    vec3 light = vec3(0.24, 0.27, 0.28) + (diffuse + 0.15 * caustic) * vec3(0.61, 0.65, 0.65);
-    vec3 specular = reflection * vec3(0.12, 0.14, 0.14);
+    vec3 light = directionalLight[0].ambient + (diffuse + 0.23 * caustic) * directionalLight[0].diffuse;
+    vec3 specular = reflection * 0.57 * directionalLight[0].specular;
 
     for (int i = 0; i < min(numberOfPointLight, maxPointLights); ++i) {
         PointLight lamp = pointLight[i];
@@ -55,18 +65,16 @@ void main()
         specular += 0.19 * attenuation * shine * lamp.specular;
     }
 
-    // The amber inspection lamps occupy the bottom-right atlas cell.
-    bool lens = surfel_texCoord.x >= 0.75 && surfel_texCoord.y < 0.25;
     vec2 shadowOffset = (p - ryanPosition - vec2(0.15, 0.23)) / vec2(1.05, 1.42);
     float shadow = max(1.0 - dot(shadowOffset, shadowOffset), 0.0);
     float deckShadow = 0.44 * shadow * shadow * max(normal.y, 0.0)
         * smoothstep(-1.92, -1.66, surfel_position.y);
-    vec3 color = (base * light + specular) * (1.0 - deckShadow) + (lens ? 0.24 * surface : vec3(0.0));
+    vec3 color = (base * light + specular) * (1.0 - deckShadow);
     vec3 ray = -viewDir;
     float backscatter = smoothstep(0.12, 0.93, dot(ray.xz, vec2(-0.88, 0.47)))
         * (1.0 - 0.79 * smoothstep(0.12, 0.73, abs(ray.y - 0.09)));
-    vec3 water = mix(vec3(0.023, 0.031, 0.037), vec3(0.075, 0.086, 0.091),
-                     smoothstep(-0.67, 0.17, ray.y)) + backscatter * vec3(0.083, 0.091, 0.095);
+    vec3 water = mix(waterColor * vec3(0.7, 0.6, 0.5), waterColor,
+                     smoothstep(-0.67, 0.17, ray.y)) + backscatter * directionalLight[0].diffuse * 0.045;
     float visibility = exp(-0.023 * max(distanceToCamera - 6.0, 0.0));
     outColor = vec4(mix(water, color, visibility), 1.0);
 }

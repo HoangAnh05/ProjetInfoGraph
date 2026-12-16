@@ -43,11 +43,11 @@ struct PriorityComparator
 class Viewer
 {
 public:
-    /** We use the system_clock of std::chrono to compute durations.
+    /** We use the steady_clock of std::chrono to compute durations.
      * chrono is a nice addition to the c++ std, go have a look there:
      * http://www.cplusplus.com/reference/chrono/
      */
-    typedef std::chrono::system_clock clock;
+    typedef std::chrono::steady_clock clock;
     /** We use a double precision duration type to have a precise animation.
      */
     typedef std::chrono::duration<double> Duration;
@@ -118,12 +118,14 @@ public:
      * the GPU, draw the renderable and unbind its shader.
      */
     void draw();
+    void draw(float time);
 
     /** \brief Animate the renderables.
      *
      * Iterate over all the renderable of m_renderables and call their function animate.
      */
     void animate();
+    void animate(float time);
     /** \brief handleEvent
      * Manage mouse, keyboards and window events.
      */
@@ -203,6 +205,9 @@ public:
      * Reset the animation time to the beginning.
      */
     void resetAnimation();
+
+    /** Release scene objects, lights and shaders while the window stays open. */
+    void clearScene();
 
     /** \brief Set an animation loop.
      *

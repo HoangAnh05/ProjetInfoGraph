@@ -155,7 +155,7 @@ private:
      *
      * The instance is positioned relatively to the parent.
      */
-    HierarchicalRenderablePtr m_parent;
+    std::weak_ptr<HierarchicalRenderable> m_parent;
 
     /**@brief List of the children of the instance.
      *
