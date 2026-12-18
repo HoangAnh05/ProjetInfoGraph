@@ -30,7 +30,6 @@ Vous pouvez aussi regarder directement la [vidéo de l’animation](meduseRunner
 
 - Le point d’entrée de l’animation et la gestion des transitions se trouvent dans [sampleProject/testing.cpp](sampleProject/testing.cpp).
 - La mise en place des scènes, la génération du décor et l’animation des tentacules se trouvent dans [sampleProject/scenes/](sampleProject/scenes/).
-- Les exercices de TP `practical1.cpp` à `practical7.cpp` se trouvent dans [sampleProject/](sampleProject/).
 - Les modèles des personnages, du pont et du mobilier, ainsi que leurs textures, sont dans [sfmlGraphicsPipeline/meshes/](sfmlGraphicsPipeline/meshes/).
 - Les shaders pour la lumière, l’eau, l’écran de télévision et les particules sont dans [sfmlGraphicsPipeline/shaders/](sfmlGraphicsPipeline/shaders/).
 
