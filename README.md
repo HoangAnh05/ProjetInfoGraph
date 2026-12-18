@@ -14,15 +14,13 @@ sudo apt install build-essential cmake libglew-dev libgl-dev libglu1-mesa-dev \
   libfreetype6 libx11-6 libxcursor1 libxrandr2 libudev1
 ```
 
-Ouvrez un terminal à la racine du projet, dans le dossier qui contient ce README. Compilez d’abord la bibliothèque graphique, puis compilez et lancez la cible `testing`.
+Placez le projet dans un chemin sans espaces, puis ouvrez un terminal à la racine du dépôt, dans le dossier qui contient ce README.
 
 ```bash
-cmake -S sfmlGraphicsPipeline -B sfmlGraphicsPipeline/build
-cmake --build sfmlGraphicsPipeline/build --parallel 6
-cmake -S sampleProject -B sampleProject/build
-cmake --build sampleProject/build --target testing --parallel 6
-./sampleProject/build/testing
+./sampleProject/run.sh testing ccr
 ```
+
+L’option `ccr` configure les deux dossiers de compilation avec CMake, compile la bibliothèque graphique et l’exécutable `testing`, puis lance l’animation. Pour rejouer une animation déjà compilée, utilisez `./sampleProject/run.sh testing`.
 
 L’animation démarre automatiquement. Les scènes **Bridge**, **Neon Encounter** et **Shooting** s’enchaînent en environ une minute, hors temps de chargement. Un écran noir marque chaque changement de scène. À la fin, le dernier plan reste affiché. Appuyez sur **F4** pour mettre en pause ou reprendre, ou fermez et relancez le programme pour revoir l’animation depuis le début.
 
@@ -38,6 +36,6 @@ Vous pouvez aussi regarder directement la [vidéo de l’animation](meduseRunner
 
 ## Préparer la remise du projet
 
-Remettez le dépôt complet ou une archive contenant les dossiers `sampleProject/` et `sfmlGraphicsPipeline/`. Un clone Git ou une archive `.tar.gz` préserve les liens symboliques des bibliothèques Linux fournies. L’exécutable `testing` charge les ressources depuis le dossier source enregistré à la compilation. Après extraction ou déplacement du projet, relancez la configuration et la compilation.
+Remettez le dépôt complet ou une archive contenant les dossiers `sampleProject/` et `sfmlGraphicsPipeline/`. Un clone Git ou une archive `.tar.gz` préserve les liens symboliques des bibliothèques Linux fournies. L’exécutable `testing` charge les ressources depuis le dossier source enregistré à la compilation. Après extraction ou déplacement du projet, relancez le script avec l’option `ccr`.
 
 Les dossiers `build/` générés par les commandes ci-dessus sont ignorés par Git. Vous pouvez les exclure de la remise. Le modèle d’origine du bras de Joy et son archive ZIP sont dans `sfmlGraphicsPipeline/meshes/arm-hand-sculpting/source/`. L’animation charge directement `sfmlGraphicsPipeline/meshes/arm-hand-sculpting/joy_arm.obj`.
